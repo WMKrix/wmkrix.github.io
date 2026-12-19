@@ -1,0 +1,448 @@
+<!-- ==================== index.html ==================== -->
+
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="wmkrix app — каталог приложений и игр для Android и Windows.">
+
+  <title>wmkrix app</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    try {
+      if (localStorage.getItem('wmkrix-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch (_) {}
+  </script>
+</head>
+
+<body>
+
+  <header class="header wrap">
+    <button class="theme" id="theme" type="button"
+      aria-label="Переключить тему" aria-pressed="false">
+
+      <svg class="sun" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor"
+        stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+      </svg>
+
+      <svg class="moon" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor"
+        stroke-width="1.8" aria-hidden="true">
+        <path d="M20.5 15.5A9 9 0 0 1 8.5 3.5 9 9 0 1 0 20.5 15.5Z"/>
+      </svg>
+
+      <span id="themeText">Светлая тема</span>
+
+    </button>
+
+    <span class="header-note">ANDROID / WINDOWS</span>
+  </header>
+
+  <main class="wrap">
+
+    <!-- НАЗВАНИЕ САЙТА -->
+
+    <section class="hero">
+      <span class="eyebrow">
+        КАТАЛОГ ПРИЛОЖЕНИЙ И ИГР
+      </span>
+
+      <h1>wmkrix app</h1>
+
+      <p>
+        Приложения и игры для Android и Windows в одном месте.
+      </p>
+    </section>
+
+    <!-- ПОИСК -->
+
+    <section class="search-panel" aria-label="Поиск приложений">
+
+      <label for="search">
+        Поиск по названию или тегу
+      </label>
+
+      <div class="search-box">
+
+        <svg viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="2" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m16 16 5 5"/>
+        </svg>
+
+        <input
+          id="search"
+          type="search"
+          placeholder="Например, игра, видео, android..."
+          autocomplete="off">
+
+      </div>
+
+      <p id="count" class="count" aria-live="polite"></p>
+
+    </section>
+
+    <p class="demo-note">
+      Демонстрационные карточки. Файлы для загрузки пока не добавлены.
+    </p>
+
+    <!-- ==================== ANDROID ==================== -->
+
+    <section class="catalog" aria-labelledby="android-title">
+
+      <h2 id="android-title">
+        <span class="os-dot android-dot"></span>
+        Android
+      </h2>
+
+      <div class="app-grid">
+
+        <!--
+          Скопируйте article целиком,
+          чтобы добавить новое приложение.
+
+          Измените data-tags, название,
+          описание и версию.
+        -->
+
+        <!-- ПЕРВОЕ ПРИЛОЖЕНИЕ ANDROID -->
+
+        <article class="app"
+          data-tags="android андроид видео музыка плеер media player">
+
+          <!--
+            ЗАМЕНИТЕ src на images/player.png
+            или RAW-ссылку GitHub.
+          -->
+
+          <img class="app-icon"
+            alt="Иконка медиаплеера"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%23ed762a'/%3E%3Ccircle cx='48' cy='48' r='29' fill='%23fff1df'/%3E%3Cpath d='M40 30L65 48 40 66Z' fill='%23b33b10'/%3E%3C/svg%3E">
+
+          <h3>Медиаплеер</h3>
+
+          <span class="os">Android</span>
+
+          <p class="description">
+            Просмотр видео и прослушивание музыки.
+          </p>
+
+          <p class="version">
+            Версия: <strong>1.0.0</strong>
+          </p>
+
+          <!--
+            ЗАМЕНИТЕ # в обеих ссылках
+            на адреса ваших файлов.
+          -->
+
+          <a class="download" href="#">
+            Скачать
+          </a>
+
+          <a class="backup" href="#">
+            Резервная загрузка
+          </a>
+
+        </article>
+
+        <!-- ВТОРОЕ ПРИЛОЖЕНИЕ ANDROID -->
+
+        <article class="app"
+          data-tags="android андроид игра puzzle головоломка логика">
+
+          <!-- ЗАМЕНИТЕ src на адрес своей иконки -->
+
+          <img class="app-icon"
+            alt="Иконка головоломки"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%236e43c7'/%3E%3Cg fill='%23f3eaff'%3E%3Crect x='17' y='17' width='28' height='28' rx='7'/%3E%3Crect x='51' y='17' width='28' height='28' rx='7'/%3E%3Crect x='17' y='51' width='28' height='28' rx='7'/%3E%3C/g%3E%3Crect x='51' y='51' width='28' height='28' rx='7' fill='%23f4b74c'/%3E%3C/svg%3E">
+
+          <h3>Головоломка</h3>
+
+          <span class="os">Android</span>
+
+          <p class="description">
+            Логическая игра с интересными уровнями.
+          </p>
+
+          <p class="version">
+            Версия: <strong>2.1.0</strong>
+          </p>
+
+          <a class="download" href="#">
+            Скачать
+          </a>
+
+          <a class="backup" href="#">
+            Резервная загрузка
+          </a>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== WINDOWS ==================== -->
+
+    <section class="catalog" aria-labelledby="windows-title">
+
+      <h2 id="windows-title">
+        <span class="os-dot windows-dot"></span>
+        Windows
+      </h2>
+
+      <div class="app-grid">
+
+        <!-- ПЕРВОЕ ПРИЛОЖЕНИЕ WINDOWS -->
+
+        <article class="app"
+          data-tags="windows виндовс архиватор zip rar файлы">
+
+          <!-- ЗАМЕНИТЕ src на адрес своей иконки -->
+
+          <img class="app-icon"
+            alt="Иконка архиватора"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%23266baf'/%3E%3Crect x='20' y='18' width='56' height='60' rx='9' fill='%23e9f5ff'/%3E%3Cpath d='M48 18v44' stroke='%23266baf' stroke-width='5' stroke-dasharray='5 4'/%3E%3Crect x='42' y='60' width='12' height='13' rx='3' fill='%23266baf'/%3E%3C/svg%3E">
+
+          <h3>Архиватор</h3>
+
+          <span class="os">Windows</span>
+
+          <p class="description">
+            Создание и распаковка архивов.
+          </p>
+
+          <p class="version">
+            Версия: <strong>3.0.0</strong>
+          </p>
+
+          <a class="download" href="#">
+            Скачать
+          </a>
+
+          <a class="backup" href="#">
+            Резервная загрузка
+          </a>
+
+        </article>
+
+        <!-- ВТОРОЕ ПРИЛОЖЕНИЕ WINDOWS -->
+
+        <article class="app"
+          data-tags="windows виндовс текст редактор заметки editor">
+
+          <!-- ЗАМЕНИТЕ src на адрес своей иконки -->
+
+          <img class="app-icon"
+            alt="Иконка редактора"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%231a8d70'/%3E%3Crect x='21' y='15' width='54' height='66' rx='8' fill='%23e5fff4'/%3E%3Cpath d='M32 32h32M32 44h32M32 56h23M32 68h19' stroke='%231a8d70' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+          <h3>Редактор</h3>
+
+          <span class="os">Windows</span>
+
+          <p class="description">
+            Удобная работа с текстом и заметками.
+          </p>
+
+          <p class="version">
+            Версия: <strong>1.4.0</strong>
+          </p>
+
+          <a class="download" href="#">
+            Скачать
+          </a>
+
+          <a class="backup" href="#">
+            Резервная загрузка
+          </a>
+
+        </article>
+
+      </div>
+    </section>
+
+    <p id="empty" class="empty" hidden>
+      Ничего не найдено. Попробуйте другой запрос.
+    </p>
+
+  </main>
+
+  <!-- ==================== КОНТАКТЫ ==================== -->
+
+  <footer class="footer wrap">
+
+    <h2>Связь со мной</h2>
+
+    <div class="contacts">
+
+      <a href="https://t.me/WMKrix"
+        target="_blank" rel="noopener noreferrer">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="12" fill="#229ed9"/>
+          <path d="m5 11 14-5-3 13-5-4-3 2 1-5 7-4-9 5Z"
+            fill="white"/>
+        </svg>
+
+        <span>Telegram: @WMKrix</span>
+
+      </a>
+
+      <a href="mailto:kirill590kuragin590@gmail.com">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16"
+            rx="3" fill="#e64d4d"/>
+          <path d="m3 7 9 7 9-7"
+            fill="none" stroke="white" stroke-width="2"/>
+        </svg>
+
+        <span>email: kirill590kuragin590@gmail.com</span>
+
+      </a>
+
+    </div>
+
+    <p class="copyright">
+      © <span id="year"></span> wmkrix app
+    </p>
+
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+
+  <script>
+
+    // ПЕРЕКЛЮЧЕНИЕ ТЕМЫ
+
+    const root = document.documentElement;
+    const theme = document.getElementById('theme');
+    const themeText = document.getElementById('themeText');
+
+    function updateTheme() {
+
+      const light = root.dataset.theme === 'light';
+
+      themeText.textContent =
+        light ? 'Тёмная тема' : 'Светлая тема';
+
+      theme.setAttribute(
+        'aria-label',
+        light ? 'Включить тёмную тему' : 'Включить светлую тему'
+      );
+
+      theme.setAttribute('aria-pressed', String(light));
+
+    }
+
+    theme.addEventListener('click', () => {
+
+      root.dataset.theme =
+        root.dataset.theme === 'light' ? 'dark' : 'light';
+
+      try {
+        localStorage.setItem(
+          'wmkrix-theme',
+          root.dataset.theme
+        );
+      } catch (_) {}
+
+      updateTheme();
+
+    });
+
+    updateTheme();
+
+    // ПОИСК ПО НАЗВАНИЯМ И ТЕГАМ
+
+    const search = document.getElementById('search');
+
+    const apps = [
+      ...document.querySelectorAll('.app')
+    ];
+
+    const sections = [
+      ...document.querySelectorAll('.catalog')
+    ];
+
+    function filterApps() {
+
+      const words = search.value
+        .toLowerCase()
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+      let count = 0;
+
+      apps.forEach(app => {
+
+        const text = (
+          app.textContent + ' ' + (app.dataset.tags || '')
+        ).toLowerCase();
+
+        const match = words.every(
+          word => text.includes(word)
+        );
+
+        app.hidden = !match;
+
+        if (match) count++;
+
+      });
+
+      sections.forEach(section => {
+
+        section.hidden =
+          !section.querySelector('.app:not([hidden])');
+
+      });
+
+      document.getElementById('count').textContent =
+        'Найдено: ' + count + ' из ' + apps.length;
+
+      document.getElementById('empty').hidden =
+        count !== 0;
+
+    }
+
+    search.addEventListener('input', filterApps);
+
+    filterApps();
+
+    // ЗАГЛУШКИ ДЛЯ ПУСТЫХ ССЫЛОК
+    // После замены # кнопки работают обычно.
+
+    document.querySelectorAll('.app a[href="#"]')
+      .forEach(link => {
+
+        link.addEventListener('click', event => {
+
+          event.preventDefault();
+
+          alert('Ссылка для загрузки ещё не добавлена.');
+
+        });
+
+      });
+
+    // АВТОМАТИЧЕСКИЙ ГОД ВНИЗУ САЙТА
+
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
