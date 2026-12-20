@@ -7,15 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="wmkrix app — каталог приложений и игр для Android и Windows.">
-
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
-  
   <title>wmkrix app</title>
-
   <link rel="stylesheet" href="style.css">
     </script>
 </body>
-
   <script>
     try {
       if (localStorage.getItem('wmkrix-theme') === 'light') {
@@ -24,107 +20,64 @@
     } catch (_) {}
   </script>
 </head>
-
 <body>
-
   <header class="header wrap">
-    <button class="theme" id="theme" type="button"
-      aria-label="Переключить тему" aria-pressed="false">
-
-      <svg class="sun" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor"
-        stroke-width="1.8" aria-hidden="true">
+    <button class="theme" id="theme" type="button" aria-label="Переключить тему" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <circle cx="12" cy="12" r="4"/>
         <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
       </svg>
-
-      <svg class="moon" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor"
-        stroke-width="1.8" aria-hidden="true">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <path d="M20.5 15.5A9 9 0 0 1 8.5 3.5 9 9 0 1 0 20.5 15.5Z"/>
       </svg>
-
       <span id="themeText">Светлая тема</span>
-
     </button>
-
     <span class="header-note">ANDROID / WINDOWS</span>
   </header>
-
   <main class="wrap">
  
        <!-------------------------------------------- НАЗВАНИЕ САЙТА -------------------------------------------->
 
     <section class="hero">
-      <span class="eyebrow">
-        КАТАЛОГ ПРИЛОЖЕНИЙ И ИГР
-      </span>
-
+      <span class="eyebrow">КАТАЛОГ ПРИЛОЖЕНИЙ И ИГР</span>
+            
       <h1>wmkrix app</h1>
-
-      <p>
-        Приложения и игры для Android и Windows в одном месте.
-      </p>
+            
+      <p>Приложения и игры для Android и Windows в одном месте.</p>
     </section>
 
         <!-------------------------------------------- ПОИСК -------------------------------------------->
 
     <section class="search-panel" aria-label="Поиск приложений">
-
-      <label for="search">
-        Поиск по названию или тегу
-      </label>
-
+      <label for="search">Поиск по названию или тегу</label>
       <div class="search-box">
-
-        <svg viewBox="0 0 24 24"
-          fill="none" stroke="currentColor"
-          stroke-width="2" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="10.5" cy="10.5" r="6.5"/>
           <path d="m16 16 5 5"/>
         </svg>
-
-        <input
-          id="search"
-          type="search"
-          placeholder="Например, игра, видео, android..."
-          autocomplete="off">
-
+        <input id="search" type="search" placeholder="Например, игра, видео, android..." autocomplete="off">
       </div>
-
       <p id="count" class="count" aria-live="polite"></p>
-
     </section>
 
-    <p class="demo-note">
-      Сайт в ходе заполнения. Тут выложены МОДЫ программ Сайт переехал. Ура!!!
-    </p>
+    <p class="demo-note">Сайт в ходе заполнения. Тут выложены МОДЫ программ Сайт переехал. Ура!!!</p>
+          
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
-    
     <section class="catalog" aria-labelledby="android-title">
-
       <h2 id="android-title">
         <span class="os-dot android-dot"></span>
         Android
       </h2>
       <div class="app-grid">
 
-        <!--
-          Скопируйте article целиком,
-          чтобы добавить новое приложение.
-
-          Измените data-tags, название,
-          описание и версию.
-        -->
-
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
 
         <article class="app" data-tags="android андроид видео музыка плеер media player смс сообщения вконтакте вк vk vkontakte equals">
           <img class="app-icon" alt="Иконка ВКонтакте" src="/image/vk.jpg">
           <h3>VK Equals</h3>
-          <span class="os">Android</span> <span class="os">Программы</span>
+          <span class="os">Android</span>
           <p class="description">Обмен сообщениями. Просмотр видео и прослушивание музыки.</p>
           <p class="version">Версия: <strong>8.170 (50035)</strong></p>
           <a class="download" href="https://github.com/WMKrix/wmkrix.github.io/releases/download/Progs/VK_Equals.apk">Скачать</a>
@@ -321,9 +274,8 @@
         </h2>
         <span class="updates-hint">Листайте в сторону</span>
       </div>
-
       <div class="updates-track" aria-label="Последние обновления сайта">
-
+        <!-------------------------------------------- КАРТОЧКА -------------------------------------------->
         <article class="update-card">
           <img class="update-image" src="/image/wall/new-01.webp" alt="Красный стеклянный символ новой функции" loading="lazy" decoding="async">
           <div class="update-glass">
@@ -331,7 +283,7 @@
             <p>Сайт переехал. Начаты внутрение работы!</p>
           </div>
         </article>
-
+        <!-------------------------------------------- КАРТОЧКА -------------------------------------------->
         <article class="update-card">
           <img class="update-image" src="/image/wall/new-02.webp" alt="Новые приложения Android и Windows в коробке" loading="lazy" decoding="async">
           <div class="update-glass">
@@ -339,7 +291,7 @@
             <p>Исправлены небольшие ошибки и улучшена стабильность работы сайта.</p>
           </div>
         </article>
-
+        <!-------------------------------------------- КАРТОЧКА -------------------------------------------->
         <article class="update-card">
           <img class="update-image" src="/image/wall/new-03.webp" alt="Новые приложения и игры для разных платформ" loading="lazy" decoding="async">
           <div class="update-glass">
@@ -347,7 +299,7 @@
             <p>Скоро.</p>
           </div>
         </article>
-
+        <!-------------------------------------------- КАРТОЧКА -------------------------------------------->
         <article class="update-card">
           <img class="update-image" src="/image/wall/new-04.webp" alt="Красная объёмная иконка загрузки с лентой NEW" loading="lazy" decoding="async">
           <div class="update-glass">
@@ -355,12 +307,10 @@
             <p>Скоро.</p>
           </div>
         </article>
-
       </div>
     </section>
 
         <!-------------------------------------------- КОНТАКТЫ -------------------------------------------->   
-
     <h2>Связь со мной</h2>
     <div class="contacts">
       <a href="https://t.me/WMKrix" target="_blank" rel="noopener noreferrer">
