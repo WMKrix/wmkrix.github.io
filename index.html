@@ -14,6 +14,72 @@
 
   <link rel="stylesheet" href="style.css">
 
+  <title>Регистрация</title>
+    <!-- Подключаем библиотеку Supabase -->
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+
+    <h2>Регистрация и Вход</h2>
+    <input type="email" id="email" placeholder="Введите Email" required><br><br>
+    <input type="password" id="password" placeholder="Введите пароль" required><br><br>
+    
+    <button onclick="signUp()">Зарегистрироваться</button>
+    <button onclick="signIn()">Войти</button>
+    <button onclick="signOut()">Выйти</button>
+
+    <p id="status"></p>
+
+    <script>
+        // 1. Инициализация Supabase
+        const supabaseUrl = 'https://twtyjsiseqdyzzbqoudj.supabase.co';
+        const supabaseKey = 'sb_publishable_37LDt5oioVgJMQB9PfmBMg_TYYqVv4o';
+        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+        const statusText = document.getElementById('status');
+
+        // 2. Функция регистрации
+        async function signUp() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const { data, error } = await _supabase.auth.signUp({
+                email: email,
+                password: password,
+            });
+
+            if (error) {
+                statusText.innerText = 'Ошибка: ' + error.message;
+            } else {
+                statusText.innerText = 'Успешно! Проверьте почту для подтверждения (или войдите, если подтверждение отключено).';
+            }
+        }
+
+        // 3. Функция входа
+        async function signIn() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const { data, error } = await _supabase.auth.signInWithPassword({
+                email: email,
+                password: password,
+            });
+
+            if (error) {
+                statusText.innerText = 'Ошибка входа: ' + error.message;
+            } else {
+                statusText.innerText = 'Вы вошли как: ' + data.user.email;
+            }
+        }
+
+        // 4. Функция выхода
+        async function signOut() {
+            await _supabase.auth.signOut();
+            statusText.innerText = 'Вы вышли из аккаунта';
+        }
+    </script>
+</body>
+
   <script>
     try {
       if (localStorage.getItem('wmkrix-theme') === 'light') {
