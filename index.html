@@ -11,7 +11,9 @@
   <title>wmkrix app</title>
   <style>:root{color-scheme:dark;--bg:linear-gradient(145deg,#080808 24%,#19090d 62%,#50090f 100%);--text:#fff5f5;--muted:#cbb9bd;--surface:#191214;--field:#100c0d;--border:#ffffff20;--accent:#ff515b;--button:#b91325;--button-hover:#a20d1d;--shadow:0 14px 36px #0004}:root[data-theme="light"]{color-scheme:light;--bg:linear-gradient(145deg,#fffdfa 24%,#faf3f1 62%,#ffe3e5 100%);--text:#26181a;--muted:#6c565b;--surface:#fffdfb;--field:#fff;--border:#9e34432b;--accent:#b91325;--shadow:0 12px 32px #7f293410}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;background:var(--bg) fixed;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{width:min(100% - 32px,820px);margin-inline:auto}.header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:20px;width:calc(100% - 32px)}.theme{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 13px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);font-size:13px}.theme svg,.search-box svg{width:20px;height:20px;flex-shrink:0}.theme .moon,[data-theme="light"] .theme .sun{display:none}[data-theme="light"] .theme .moon{display:block}.header-note,.eyebrow{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.12em}.hero{text-align:center;padding:38px 0 34px}.hero h1{margin:8px 0;font-size:clamp(38px,8vw,76px);line-height:1.05;font-weight:850;letter-spacing:-.065em;color:var(--accent)}.hero p{margin:16px auto 0;max-width:480px;color:var(--muted)}.search-panel{padding:18px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}.search-panel label{display:block;margin-bottom:10px;font-weight:650}.search-box{display:flex;align-items:center;gap:10px;padding:0 13px;background:var(--field);border:1px solid var(--border);border-radius:12px;color:var(--muted)}.search-box:focus-within{border-color:var(--accent)}.search-box input{width:100%;min-width:0;padding:13px 0;border:0;outline:none;background:transparent;color:var(--text)}.search-box input::placeholder{color:var(--muted)}.count,.demo-note{color:var(--muted);font-size:12px}.count{margin:10px 0 0}.demo-note{margin:14px 0 0}.catalog{margin-top:30px}.catalog h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:23px;letter-spacing:-.025em}.os-dot{width:9px;height:9px;border-radius:50%}.android-dot{background:#44c77b}.windows-dot{background:#46a6f5}.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.app{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center;padding:24px 18px 18px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}.app-icon{display:block;width:84px;height:84px;max-width:100%;object-fit:contain;border-radius:19px}.app h3{margin:13px 0 5px;font-size:19px;overflow-wrap:anywhere}.os{border:1px solid var(--border);border-radius:20px;color:var(--muted);padding:3px 10px;font-size:11px;font-weight:650}.description{flex:1;margin:13px 0;color:var(--muted);font-size:13px}.version{margin:0 0 13px;font-size:12px;color:var(--muted)}.version strong{color:var(--text)}.download,.backup{width:100%;display:flex;justify-content:center;align-items:center;min-height:44px;padding:9px 6px;border-radius:11px;font-size:13px;font-weight:700;overflow-wrap:anywhere;transition:background .2s,border-color .2s}.download{background:var(--button);color:#fff}.download:hover{background:var(--button-hover)}.backup{margin-top:8px;color:var(--accent);border:1px solid var(--border)}.backup:hover{border-color:var(--accent)}.empty{padding:24px;text-align:center;color:var(--muted)}.updates{min-width:0;margin-bottom:28px}.updates-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.updates-heading h2{display:flex;align-items:center;gap:10px;min-width:0;margin:0;font-size:20px;letter-spacing:-.025em}.updates-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px #ff515b99}.updates-hint{flex:0 0 auto;color:var(--muted);font-size:10px;white-space:nowrap}.updates-track{display:flex;gap:14px;min-width:0;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}.updates-track::-webkit-scrollbar{height:5px}.updates-track::-webkit-scrollbar-thumb{border-radius:10px;background:var(--accent)}.updates-track::-webkit-scrollbar-track{background:transparent}.update-card{position:relative;flex:0 0 calc((100% - 14px)/2);min-width:0;aspect-ratio:1/1;overflow:hidden;isolation:isolate;scroll-snap-align:start;border:1px solid var(--border);border-radius:19px;background:#16090d;box-shadow:var(--shadow)}.update-image{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:center}.update-card::after{position:absolute;inset:0;z-index:-1;content:"";pointer-events:none;background:linear-gradient(180deg,#08030600 25%,#08030618 48%,#08030675 100%)}.update-glass{position:absolute;right:8px;bottom:8px;left:8px;padding:9px 10px 10px;border:1px solid #ffffff30;border-radius:14px;background:#18090dcc;-webkit-backdrop-filter:blur(13px) saturate(1.2);backdrop-filter:blur(13px) saturate(1.2);box-shadow:0 8px 22px #0005}.update-date{display:block;margin-bottom:5px;color:#fff;font-size:12px;font-weight:800;line-height:1.2;letter-spacing:.01em}.update-glass p{display:-webkit-box;margin:0;overflow:hidden;color:#fff;font-size:12px;font-weight:550;line-height:1.35;text-shadow:0 1px 3px #0008;-webkit-box-orient:vertical;-webkit-line-clamp:3}.updates + h2{margin-top:28px}.footer{margin-top:46px;padding:25px 0;border-top:1px solid var(--border)}.footer h2{margin:0 0 15px;font-size:18px}.contacts{display:flex;flex-wrap:wrap;gap:12px 24px}.contacts a{display:flex;align-items:center;gap:9px;font-size:13px;min-width:0}.contacts a:hover{color:var(--accent)}.contacts span{overflow-wrap:anywhere}.contacts svg{width:20px;height:20px;flex-shrink:0}.copyright{margin:24px 0 0;color:var(--muted);font-size:12px}@media (min-width:700px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.update-card{flex-basis:calc((100% - 28px)/3)}}@media (max-width:480px){.wrap,.header{width:calc(100% - 24px)}.header-note{font-size:9px;letter-spacing:.06em}.theme{padding:8px;font-size:11px}.hero{padding:25px 0}.app-grid{gap:10px}.app{padding:15px 9px 12px;border-radius:15px}.app-icon{width:65px;height:65px;border-radius:15px}.app h3{font-size:15px}.description,.version,.download,.backup{font-size:11px}.contacts{flex-direction:column}.updates-heading h2{font-size:17px}.updates-hint{font-size:9px}.updates-track{gap:10px}.update-card{flex-basis:calc((100% - 10px)/2);border-radius:15px}.update-glass{right:6px;bottom:6px;left:6px;padding:7px 7px 8px;border-radius:11px}.update-date{margin-bottom:4px;font-size:10px}.update-glass p{font-size:10px;line-height:1.28;-webkit-line-clamp:3}}</style>
     </script>
-  <style>.s{position:fixed;top:-20px;color:#fff;pointer-events:none;z-index:9999;animation:f linear}@keyframes f{to{transform:translateY(105vh)}}</style><script>setInterval(()=>{let m=innerWidth<768,d=document.body.appendChild(document.createElement('div'));d.className='s';d.innerText='❄';d.style.cssText=`left:${Math.random()*98}vw;font-size:${Math.random()*(m?10:15)+(m?8:12)}px;opacity:${Math.random()};animation-duration:${Math.random()*5+3}s`;setTimeout(()=>d.remove(),8000)},innerWidth<768?350:150)</script>
+        <!-------------------------------------------- ❄ СНЕЖИНКИ И СУГРОБЫ ❄ -------------------------------------------->
+  <div class="snow-img"><img src="ваше-фото.jpg"></div>
+        
 </body>
   <script>
     try {
@@ -76,7 +78,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
 
         <article class="app" data-tags="android андроид видео музыка плеер media player смс сообщения вконтакте вк vk vkontakte equals">
-          <img class="app-icon" alt="Иконка ВКонтакте" src="/image/vk.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка ВКонтакте" src="/image/vk.webp">
           <h3>VK Equals</h3>
           <span class="os">Android</span>
           <p class="description">Обмен сообщениями. Просмотр видео и прослушивание музыки.</p>
@@ -88,7 +90,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
 
         <article class="app" data-tags="android андроид видео музыка плеер media player вк vk video">
-          <img class="app-icon" alt="Иконка ВКВидео" src="/image/vkvideoo.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка ВКВидео" src="/image/vkvideoo.webp"></div>
           <h3>VK Видео</h3>
           <span class="os">Android</span>
           <p class="description">VK Видео — это шоу любимых блогеров, свежие фильмы и сериалы, любимые телеканалы, прямые эфиры, мультфильмы для детей, спортивные трансляции, музыкальные новинки и многое другое в разрешении до 4К.</p>
@@ -100,7 +102,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
 
         <article class="app" data-tags="android андроид wallcraft wallpapers обои картинки 4к">
-          <img class="app-icon" alt="Иконка Wallcraft" src="/image/wall.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка Wallcraft" src="/image/wall.webp"></div>
           <h3>Wallcraft</h3>
           <span class="os">Android</span>
           <p class="description">Wallcraft – шикарный проект для всех поклонников очень красочных и качественных обоев для рабочих столов своих мобильных устройств.</p>
@@ -112,7 +114,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
 
         <article class="app" data-tags="android андроид байбайдпи впн бай дпи vpn byebyedpi+">
-          <img class="app-icon" alt="Иконка byebyedpi+" src="/image/byebyedpi.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка byebyedpi+" src="/image/byebyedpi.webp"></div>
           <h3>ByeByeDpi+</h3>
           <span class="os">Android</span>
           <p class="description">Неофициальный форк/модификация клиента ByeByeDPI для Android (в том числе с поддержкой Android TV), который поднимает локальный VPN-сервис для обхода DPI и добавляет инструменты для проксирования трафика.</p>
@@ -124,7 +126,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
 
         <article class="app" data-tags="android андроид root clean system клинер система санта canta">
-          <img class="app-icon" alt="Иконка Canta" src="/image/canta.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка Canta" src="/image/canta.webp"></div>
           <h3>Canta</h3>
           <span class="os">Android</span>
           <p class="description">Удаление приложений, в том числе системных, без root.</p>
@@ -136,7 +138,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
 
         <article class="app" data-tags="root system рут система shizuku шизуку android андроид">
-          <img class="app-icon" alt="Иконка shizuku" src="/image/shizuku.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка shizuku" src="/image/shizuku.webp"></div>
           <h3>Shizuku</h3>
           <span class="os">Android</span>
           <p class="description">Специальное системное приложение для Android, которое позволяет сторонним программам получать расширенные привилегии (уровня ADB или root) без необходимости рутировать само устройство.</p>
@@ -148,7 +150,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
 
         <article class="app" data-tags="aandroid андроид видео редактор capcut капкут">
-          <img class="app-icon" alt="Иконка capcut" src="/image/capcut.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка capcut" src="/image/capcut.webp"></div>
           <h3>CapCut</h3>
           <span class="os">Android</span>
           <p class="description">CapCut — это популярный условно-бесплатный видеоредактор от компании ByteDance (разработчиков TikTok), созданный для быстрого монтажа роликов для социальных сетей.</p>
@@ -160,7 +162,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
 
         <article class="app" data-tags="android андроид тик ток ю tiktok tik tok тикток you">
-          <img class="app-icon" alt="Иконка TikTok You" src="/image/tt.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка TikTok You" src="/image/tt.webp"></div>
           <h3>TikTok You</h3>
           <span class="os">Android</span>
           <p class="description">Неофициальный мод TikTok для Android</p>
@@ -172,7 +174,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
 
         <article class="app" data-tags="android андроид WallCandy - Unique HD, 4K, Amoled Wallpapers картинки обои 4к">
-          <img class="app-icon" alt="Иконка WallCandy - Unique HD, 4K, Amoled Wallpapers" src="/image/wallcandy.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка WallCandy - Unique HD, 4K, Amoled Wallpapers" src="/image/wallcandy.webp"></div>
           <h3>WallCandy</h3>
           <span class="os">Android</span>
           <p class="description">WallCandy — это мобильное приложение для персонализации экрана смартфона с коллекцией уникальных обоев в разрешении HD, 4K и формате AMOLED, а также набором стильных виджетов.</p>
@@ -184,7 +186,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
 
         <article class="app" data-tags="android андроид rar zip архиватор зип рар">
-          <img class="app-icon" alt="RAR" src="/image/rar.webp">
+          <div class="snow-img"><img class="app-icon" alt="RAR" src="/image/rar.webp"></div>
           <h3>RAR</h3>
           <span class="os">Android</span>
           <p class="description">Популярная программа-архиватор, предназначенная для сжатия, распаковки и управления архивами на компьютерах и мобильных устройствах.</p>
@@ -196,7 +198,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ ANDROID -------------------------------------------->
 
         <article class="app" data-tags="android андроид wps office doc docx xlx xlxs ppt pptx pdf читалка пдф впс офис докс">
-          <img class="app-icon" alt="wps office" src="/image/wpsoffice.webp">
+          <div class="snow-img"><img class="app-icon" alt="wps office" src="/image/wpsoffice.webp"></div>
           <h3>WPS Office</h3>
           <span class="os">Android</span>
           <p class="description">Создание, редактирование и просмотр стандартных форматов MS Office.</p>
@@ -235,7 +237,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ WINDOWS -------------------------------------------->
 
         <article class="app" data-tags="windows виндовс архиватор zip rar файлы win winrar"> 
-          <img class="app-icon" alt="Иконка архиватора winrar" src="/image/winrar.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка архиватора winrar" src="/image/winrar.webp"></div>
           <h3>Архиватор WinRAR</h3>
           <span class="os">Windows</span>
           <p class="description">Создание и распаковка архивов. Ключ внутри.</p>
@@ -247,7 +249,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ WINDOWS -------------------------------------------->
 
         <article class="app" data-tags="windows виндовс видео microsoft visual c++ майнкрософт визуал с">
-          <img class="app-icon" alt="Иконка Microsoft Visual C++" src="/image/microsoft_visual.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка Microsoft Visual C++" src="/image/microsoft_visual.webp"></div>
           <h3>Microsoft Visual C++</h3>
           <span class="os">Windows</span>
           <p class="description">Набор инструментов и компилятор от Microsoft для разработки, сборки и отладки программ на C, C++ и C++/CLI под Windows.</p>
@@ -259,7 +261,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ WINDOWS -------------------------------------------->
 
         <article class="app" data-tags="windows виндовс игры games sims 4 симс">
-          <img class="app-icon" alt="Иконка Sims 4" src="/image/sims4.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка Sims 4" src="/image/sims4.webp"></div>
           <h3>Sims 4</h3>
           <span class="os">Windows</span>
           <p class="description">The Sims 4 — это компьютерная игра в жанре симулятора жизни, четвёртая по счету из серии игр The Sims. Как и в прошлых частях, концепция игрового процесса остается тем же: игрок берет под управление своего персонажа в различных видах деятельности и взаимоотношениях схожих с реальной жизнью.</p>
@@ -271,7 +273,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ WINDOWS -------------------------------------------->
 
         <article class="app" data-tags="windows виндовс dot net 11 microsoft дот нет нэт">
-          <img class="app-icon" alt="Иконка DotNet 11" src="/image/net.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка DotNet 11" src="/image/net.webp"></div>
           <h3>DotNet 11</h3>
           <span class="os">Windows</span>
           <p class="description">Бесплатная кроссплатформенная платформа разработки с открытым исходным кодом от Microsoft, на которой пишут веб-сервисы, десктопные программы, мобильные приложения, микросервисы, игры и решения для ИИ.</p>
@@ -283,7 +285,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ WINDOWS -------------------------------------------->
 
         <article class="app" data-tags="windows виндовс ventoy винтой загрузочная флешка">
-          <img class="app-icon" alt="Иконка Ventoy" src="/image/ventoy.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка Ventoy" src="/image/ventoy.webp"></div>
           <h3>Ventoy</h3>
           <span class="os">Windows</span>
           <p class="description">Новое решение для создания загрузочных USB-накопителей</p>
@@ -295,7 +297,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ WINDOWS -------------------------------------------->
 
         <article class="app" data-tags="windows виндовс kms auto кмс авто активатор">
-          <img class="app-icon" alt="Иконка kms auto" src="/image/kms.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка kms auto" src="/image/kms.webp"></div>
           <h3>KMS Auto</h3>
           <span class="os">Windows</span>
           <p class="description">Неофициальная программа-активатор для операционных систем Windows и пакетов Microsoft Office.</p>
@@ -307,7 +309,7 @@
         <!-------------------------------------------- ПРИЛОЖЕНИЕ WINDOWS -------------------------------------------->
 
         <article class="app" data-tags="windows виндовс utorrent ю торрент torrent">
-          <img class="app-icon" alt="Иконка utorrent" src="/image/utorrent.webp">
+          <div class="snow-img"><img class="app-icon" alt="Иконка utorrent" src="/image/utorrent.webp"></div>
           <h3>uTorrent</h3>
           <span class="os">Windows</span>
           <p class="description">uTorrent — это популярный компактный клиент для скачивания и раздачи файлов в пиринговых сетях по протоколу BitTorrent.<br>Пароль от архива: WMKrix</p>
