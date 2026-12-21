@@ -190,7 +190,10 @@ button {
 
 .search-panel {
 
+  position: relative;
   padding: 18px;
+  margin-top: 14px;
+  margin-bottom: 24px;
 
   border: 1px solid var(--border);
   border-radius: 20px;
@@ -200,66 +203,55 @@ button {
 
 }
 
-.search-panel label {
+/* Небольшой сугроб на верхнем краю панели */
+.search-panel::before {
 
-  display: block;
-  margin-bottom: 10px;
-  font-weight: 650;
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 26px;
+  width: 115px;
+  height: 17px;
 
-}
+  background: linear-gradient(180deg, #ffffff 0%, #f1f6fc 75%, #dce6f2 100%);
+  border-radius: 55% 65% 28% 32% / 90% 85% 18% 22%;
+  box-shadow:
+    0 3px 6px rgba(100, 120, 145, 0.25),
+    inset 0 2px 3px #ffffff;
 
-.search-box {
-
-  display: flex;
-  align-items: center;
-
-  gap: 10px;
-  padding: 0 13px;
-
-  background: var(--field);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-
-  color: var(--muted);
+  pointer-events: none;
+  z-index: 2;
 
 }
 
-.search-box:focus-within {
-  border-color: var(--accent);
-}
+/* Свисающие сосульки под правым нижним краем панели */
+.search-panel::after {
 
-.search-box input {
+  content: "";
+  position: absolute;
+  bottom: -22px;
+  right: 32px;
+  width: 78px;
+  height: 22px;
 
-  width: 100%;
-  min-width: 0;
-  padding: 13px 0;
+  /* 4 сосульки разной длины на чистом CSS */
+  background:
+    linear-gradient(180deg, rgba(235, 248, 255, 0.92), rgba(185, 225, 250, 0.45)) 0 0 / 12px 18px no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(185, 225, 250, 0.5)) 18px 0 / 15px 22px no-repeat,
+    linear-gradient(180deg, rgba(235, 248, 255, 0.9), rgba(185, 225, 250, 0.4)) 40px 0 / 10px 14px no-repeat,
+    linear-gradient(180deg, rgba(250, 253, 255, 0.95), rgba(185, 225, 250, 0.5)) 58px 0 / 14px 20px no-repeat;
 
-  border: 0;
-  outline: none;
+  clip-path: polygon(
+    0% 0%, 12px 0%, 6px 18px,
+    18px 0%, 33px 0%, 25.5px 22px,
+    40px 0%, 50px 0%, 45px 14px,
+    58px 0%, 72px 0%, 65px 20px
+  );
 
-  background: transparent;
-  color: var(--text);
+  filter: drop-shadow(0 3px 4px rgba(120, 175, 220, 0.3));
+  pointer-events: none;
+  z-index: 2;
 
-}
-
-.search-box input::placeholder {
-  color: var(--muted);
-}
-
-.count,
-.demo-note {
-
-  color: var(--muted);
-  font-size: 12px;
-
-}
-
-.count {
-  margin: 10px 0 0;
-}
-
-.demo-note {
-  margin: 14px 0 0;
 }
 
 /* РАЗДЕЛЫ ANDROID И WINDOWS */
