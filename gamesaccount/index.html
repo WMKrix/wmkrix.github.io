@@ -28,14 +28,14 @@
       </svg>
       <span id="themeText">Светлая тема</span>
     </button>
-    <span class="header-note">ANDROID / WINDOWS</span>
+    <span class="header-note">EPIC GAMES / STEAM</span>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow">КАТАЛОГ МОДОВ ДЛЯ SIMS 4</span>
-      <h1>wmkrix MODS</h1>
-      <p>Все моды в одном месте.</p>
+      <span class="eyebrow">КАТАЛОГ АККАУНТОВ С ИГРАМИ</span>
+      <h1>wmkrix GAMES</h1>
+      <p>Все аккаунты на одном сайте.</p>
     </section>
 
     <section class="search-panel" aria-label="Поиск модов">
@@ -45,7 +45,7 @@
           <circle cx="10.5" cy="10.5" r="6.5" />
           <path d="m16 16 5 5" />
         </svg>
-        <input id="search" type="search" placeholder="Например: одежда, действия, предметы" autocomplete="off">
+        <input id="search" type="search" placeholder="Например: epic, steam, название игры" autocomplete="off">
       </div>
       <p id="count" class="count" aria-live="polite"></p>
     </section>
@@ -56,31 +56,29 @@
         <button class="category-reset" id="clearCategory" type="button" hidden>Сбросить фильтр</button>
       </div>
       <div class="category-grid">
-        <button class="category-button" type="button" data-category="clothes" aria-pressed="false">Одежда</button>
-        <button class="category-button" type="button" data-category="objects" aria-pressed="false">Предметы</button>
-        <button class="category-button" type="button" data-category="mods" aria-pressed="false">Действия</button>
-        <button class="category-button" type="button" data-category="сonstruction" aria-pressed="false">Строительство</button>
+        <button class="category-button" type="button" data-category="epic" aria-pressed="false">Epic<br>Games</button>
+        <button class="category-button" type="button" data-category="steam" aria-pressed="false">Steam</button>
+        <button class="category-button" type="button" data-category="gog" aria-pressed="false">GoG</button>
       </div>
       <p class="category-hint">Выберите категорию, чтобы отфильтровать карточки. Повторное нажатие покажет все приложения.</p>
     </section>
     <p class="demo-note">Сайт в ходе заполнения. Добавлены демонстрационные карточки для проверки каталога.</p>
 
     <section class="catalog" aria-labelledby="catalog-title">
-      <h2 id="catalog-title"><span class="os-dot windows-dot"></span>Каталог приложений</h2>
+      <h2 id="catalog-title"><span class="os-dot windows-dot"></span>Каталог аккаунтов</h2>
       <div class="app-grid" id="appGrid">
         
-        <article class="app" data-app-id="parket-checkerboard" data-category="сonstruction" data-tags="сonstruction parket checkerboard строительство паркет полы плитка">
+        <article class="app" data-app-id="parket-checkerboard" data-category="сonstruction" data-tags="epic games эпик геймс епик гэймс">
           <div class="app-cover cover-parket-checkerboard">
             <img class="app-image" src="/image/parket.webp" alt="Изображение parket checkerboard" loading="lazy" onerror="this.style.display='none'">
-            <h3 class="app-title">Parquet Floor</h3>
+            <h3 class="app-title">Тут будет название</h3>
           </div>
           <div class="app-info">
-            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label real-label">Beta</span></div>
-            <p class="description">Паркет "Checkerboard Parquet Floor by Venerian"<br>Паркетная мозаика в 21 свотче</p>
-            <p class="version">Версии: <strong><br>1.121.372.1020, 1.121.361.1020<br>1.120.117.1030, 1.53.115.1020</strong></p>
+            <div class="app-meta"><span class="os">EPIC GAME</span><span class="demo-label">Демо</span></div>
+            <p class="description">Тут будет описание</p>
+            <p class="version">Тут будет какое-то дополние или особенности</strong></p>
             <div class="app-actions">
-              <a class="download" href="https://drive.google.com/uc?export=download&id=1D8TvFgcJPEmqhoH9rBHlb357ofp7Wz3G">Скачать</a>
-              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+              <a class="download" href="#">Перейти к покупке.</a>
             </div>
           </div>
         </article>
@@ -88,15 +86,14 @@
         <article class="app" data-app-id="cas-backgrounds" data-category="mods" data-tags="sims 4 симс моды cas фоны персонажи создание">
           <div class="app-cover cover-cas">
             <img class="app-image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение CAS Backgrounds" loading="lazy" onerror="this.style.display='none'">
-            <h3 class="app-title">CAS Backgrounds</h3>
+            <h3 class="app-title">GTA 6</h3>
           </div>
           <div class="app-info">
-            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
-            <p class="description">Тестовая карточка с набором фонов для режима создания персонажа. Здесь можно проверить поиск и окно дополнительных фотографий.</p>
-            <p class="version">Версия: <strong>1.0</strong></p>
+            <div class="app-meta"><span class="os">STEAM</span><span class="demo-label">Демо</span></div>
+            <p class="description">Или тут будут особенности</p>
+            <p class="version">Описание: <strong>а тут описание</strong></p>
             <div class="app-actions">
-              <a class="download demo-download" href="#">Скачать</a>
-              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+              <a class="download demo-download" href="#">Перейти к покупке.</a>
             </div>
           </div>
         </article>
@@ -104,15 +101,14 @@
         <article class="app" data-app-id="gameplay-overhaul" data-category="mods" data-tags="sims 4 симс моды геймплей действия игровой процесс">
           <div class="app-cover cover-gameplay">
             <img class="app-image" src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение Gameplay Overhaul" loading="lazy" onerror="this.style.display='none'">
-            <h3 class="app-title">Gameplay Overhaul</h3>
+            <h3 class="app-title">GTA 70</h3>
           </div>
           <div class="app-info">
-            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
-            <p class="description">Демонстрационный мод для раздела игрового процесса. Описание можно заменить на информацию о настоящем моде.</p>
-            <p class="version">Версия: <strong>1.2</strong></p>
+            <div class="app-meta"><span class="os">STEAM</span><span class="demo-label">Демо</span></div>
+            <p class="description">Так что я</p>
+            <p class="version">Описание:<strong>пока не решил</strong></p>
             <div class="app-actions">
-              <a class="download demo-download" href="#">Скачать</a>
-              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+              <a class="download demo-download" href="#">Перейти к покупке.</a>
             </div>
           </div>
         </article>
@@ -120,79 +116,20 @@
         <article class="app" data-app-id="everyday-outfit" data-category="clothes" data-tags="sims 4 симс одежда повседневная outfit clothes cas">
           <div class="app-cover cover-outfit">
             <img class="app-image" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение Everyday Outfit Pack" loading="lazy" onerror="this.style.display='none'">
-            <h3 class="app-title">Everyday Outfit Pack</h3>
+            <h3 class="app-title">NE GTA</h3>
           </div>
           <div class="app-info">
-            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
-            <p class="description">Тестовый набор повседневной одежды для персонажей. Карточка показывает, как будут выглядеть длинные названия.</p>
-            <p class="version">Версия: <strong>1.0</strong></p>
+            <div class="app-meta"><span class="os">EPIC GAMES</span><span class="demo-label">Демо</span></div>
+            <p class="description">КОРОЧЕ</p>
+            <p class="version">Ждем: <strong>обновления</strong></p>
             <div class="app-actions">
-              <a class="download demo-download" href="#">Скачать</a>
-              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+              <a class="download demo-download" href="#">Перейти к покупке.</a>
             </div>
           </div>
         </article>
 
-        <article class="app" data-app-id="streetwear-pack" data-category="clothes" data-tags="sims 4 симс одежда streetwear уличный стиль одежда">
-          <div class="app-cover cover-streetwear">
-            <img class="app-image" src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение Streetwear Pack" loading="lazy" onerror="this.style.display='none'">
-            <h3 class="app-title">Streetwear Pack</h3>
-          </div>
-          <div class="app-info">
-            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
-            <p class="description">Демонстрационная подборка одежды в уличном стиле. Добавьте сюда собственные скриншоты и описание.</p>
-            <p class="version">Версия: <strong>1.1</strong></p>
-            <div class="app-actions">
-              <a class="download demo-download" href="#">Скачать</a>
-              <button class="gallery-trigger" type="button">Дополнительные фото</button>
-            </div>
-          </div>
-        </article>
 
-        <article class="app" data-app-id="cozy-living" data-category="objects" data-tags="sims 4 симс предметы мебель интерьер cozy living">
-          <div class="app-cover cover-cozy">
-            <img class="app-image" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение Cozy Living Set" loading="lazy" onerror="this.style.display='none'">
-            <h3 class="app-title">Cozy Living Set</h3>
-          </div>
-          <div class="app-info">
-            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
-            <p class="description">Тестовый комплект предметов для уютной гостиной: мебель, декор и детали интерьера.</p>
-            <p class="version">Версия: <strong>1.0</strong></p>
-            <div class="app-actions">
-              <a class="download demo-download" href="#">Скачать</a>
-              <button class="gallery-trigger" type="button">Дополнительные фото</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="app" data-app-id="modern-kitchen" data-category="objects" data-tags="sims 4 симс предметы кухня мебель интерьер kitchen">
-          <div class="app-cover cover-kitchen">
-            <img class="app-image" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение Modern Kitchen Set" loading="lazy" onerror="this.style.display='none'">
-            <h3 class="app-title">Modern Kitchen Set</h3>
-          </div>
-          <div class="app-info">
-            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
-            <p class="description">Демонстрационный набор современной мебели и предметов для кухни. Название и материалы можно заменить.</p>
-            <p class="version">Версия: <strong>1.0</strong></p>
-            <div class="app-actions">
-              <a class="download demo-download" href="#">Скачать</a>
-              <button class="gallery-trigger" type="button">Дополнительные фото</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="app" data-app-id="build-buy-objects" data-category="objects" data-tags="sims 4 симс предметы build buy строительство декор">
-          <div class="app-cover cover-buildbuy">
-            <img class="app-image" src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение Build and Buy Objects" loading="lazy" onerror="this.style.display='none'">
-            <h3 class="app-title">Build &amp; Buy Objects</h3>
-          </div>
-          <div class="app-info">
-            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
-            <p class="description">Тестовый набор объектов для строительства и режима покупки. Подходит для проверки карточек в нижнем ряду.</p>
-            <p class="version">Версия: <strong>1.3</strong></p>
-            <div class="app-actions">
-              <a class="download demo-download" href="#">Скачать</a>
-              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+        
             </div>
           </div>
         </article>
