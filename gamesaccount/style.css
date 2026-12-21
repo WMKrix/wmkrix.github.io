@@ -149,12 +149,17 @@ button { cursor: pointer; }
 .section-heading h2 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
 
 .category-grid {
-  display: grid;
-  grid-template-columns: repeat(2, auto));
-  gap: 14px;
-  justify-items: center; /* центрирует сами карточки внутри их ячеек */
-  max-width: 800px;      /* ограничивает общую ширину сетки (можно поменять) */
-  margin: 0 auto;        /* ставит всю сетку ровно по центру экрана */
+  display: flex;
+  justify-content: center; /* ставит всю группу кнопок ровно по центру */
+  align-items: stretch;    /* выравнивает кнопки по одинаковой высоте */
+  gap: 8px;                /* маленький отступ между кнопками (можно поменять) */
+  width: 100%;
+}
+.category-grid > * {
+  width: 180px;            /* одинаковая ширина для всех кнопок (подберите свою цифру) */
+  flex: 0 0 180px;         /* жестко фиксирует эту ширину, не давая сжиматься или растягиваться */
+  margin: 0 !important;    /* убирает лишние отступы по бокам */
+  text-align: center;      /* центрирует текст внутри самой кнопки */
 }
 
 .category-button {
