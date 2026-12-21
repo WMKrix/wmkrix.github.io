@@ -21,8 +21,11 @@
 
     /* Сугроб и сосульки на панели поиска */
     .search-panel{position:relative!important;margin-top:14px!important;margin-bottom:24px!important;overflow:visible!important}
-    .search-panel::before{content:"";position:absolute;top:-11px;left:26px;width:115px;height:17px;background:linear-gradient(180deg,#ffffff 0%,#f1f6fc 75%,#dce6f2 100%);border-radius:55% 65% 28% 32% / 90% 85% 18% 22%;box-shadow:0 3px 6px rgba(100,120,145,.25),inset 0 2px 3px #ffffff;pointer-events:none;z-index:2}
+    .search-panel::before{content:"";position:absolute;top:-11px;left:26px;width:132px;height:16px;background:linear-gradient(180deg,#ffffff 0%,#f1f6fc 75%,#dce6f2 100%);border-radius:55% 65% 28% 32% / 90% 85% 18% 22%;box-shadow:0 3px 6px rgba(100,120,145,.25),inset 0 2px 3px #ffffff;pointer-events:none;z-index:2}
     .search-panel::after{content:"";position:absolute;bottom:-22px;right:32px;width:78px;height:22px;background:linear-gradient(180deg,rgba(235,248,255,.92),rgba(185,225,250,.45)) 0 0/12px 18px no-repeat,linear-gradient(180deg,rgba(255,255,255,.95),rgba(185,225,250,.5)) 18px 0/15px 22px no-repeat,linear-gradient(180deg,rgba(235,248,255,.9),rgba(185,225,250,.4)) 40px 0/10px 14px no-repeat,linear-gradient(180deg,rgba(250,253,255,.95),rgba(185,225,250,.5)) 58px 0/14px 20px no-repeat;clip-path:polygon(0% 0%,12px 0%,6px 18px,18px 0%,33px 0%,25.5px 22px,40px 0%,50px 0%,45px 14px,58px 0%,72px 0%,65px 20px);filter:drop-shadow(0 3px 4px rgba(120,175,220,.3));pointer-events:none;z-index:2}
+
+    .search-panel label::before { content: ""; position: absolute; top: -9px; right: 30px; width: 90px; height: 14px; background: linear-gradient(180deg, #ffffff 0%, #f1f6fc 75%, #dce6f2 100%); border-radius: 65% 45% 30% 25% / 85% 95% 20% 15%; box-shadow: 0 3px 6px rgba(100, 120, 145, .25), inset 0 2px 3px #ffffff; pointer-events: none; z-index: 2;}
+    
   </style>
   <script>setInterval(()=>{const w=document.createElement('div'),s=document.createElement('div'),d=Math.random()*8+10;w.className='snowflake-wrapper';s.className='snowflake';s.innerText=['❄','❅','❆','•'][Math.floor(Math.random()*4)];w.style.left=Math.random()*100+'vw';s.style.fontSize=Math.random()*14+12+'px';s.style.opacity=Math.random()*.5+.5;w.style.animationDuration=d+'s';s.style.animationDuration=Math.random()*2+2+'s';w.appendChild(s);document.body.appendChild(w);setTimeout(()=>w.remove(),d*1000)},300);</script>
         
