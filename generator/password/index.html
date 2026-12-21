@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Генератор паролей — wmkrix app</title>
+  <style>
+    :root { --bg: #0f1115; --card: #181b20; --text: #f3f4f6; --sub: #9ca3af; --border: #262a32; --accent: #3b82f6; }
+    body.light { --bg: #f4f5f7; --card: #ffffff; --text: #111827; --sub: #6b7280; --border: #e5e7eb; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; transition: .2s; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; width: 320px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .top h3 { margin: 0; font-size: 18px; }
+    .theme-btn { background: none; border: 1px solid var(--border); color: var(--sub); border-radius: 8px; padding: 4px 8px; cursor: pointer; font-size: 12px; }
+    .res { display: flex; gap: 8px; margin-bottom: 14px; }
+    input[type="text"] { flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 10px; font-size: 15px; outline: none; }
+    .row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--sub); margin: 10px 0; }
+    button.main { width: 100%; background: var(--accent); color: #fff; border: none; padding: 10px; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    button.copy { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 0 12px; cursor: pointer; }
+    button:hover { opacity: .9; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="top">
+    <h3>Генератор паролей</h3>
+    <button class="theme-btn" onclick="document.body.classList.toggle('light')">Тема</button>
+  </div>
+
+  <div class="res">
+    <input type="text" id="out" readonly>
+    <button class="copy" onclick="navigator.clipboard.writeText(out.value)">Копия</button>
+  </div>
+
+  <div class="row"><span>Длина: <b id="val" style="color:var(--text)">12</b></span><input type="range" id="len" min="4" max="32" value="12" oninput="val.textContent=this.value"></div>
+  <label class="row"><span>Заглавные (A-Z)</span><input type="checkbox" id="up" checked></label>
+  <label class="row"><span>Цифры (0-9)</span><input type="checkbox" id="num" checked></label>
+  <label class="row"><span>Символы (!@#$%)</span><input type="checkbox" id="sym" checked></label>
+
+  <button class="main" onclick="gen()">Сгенерировать</button>
+</div>
+
+<script>
+  const gen = () => {
+    let chars = 'abcdefghijklmnopqrstuvwxyz' + (up.checked ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : '') + (num.checked ? '0123456789' : '') + (sym.checked ? '!@#$%^&*_+-=' : '');
+    out.value = Array.from(crypto.getRandomValues(new Uint32Array(len.value)), x => chars[x % chars.length]).join('');
+  };
+  gen();
+</script>
+</body>
+</html>
