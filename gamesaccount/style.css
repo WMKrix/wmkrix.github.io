@@ -150,7 +150,7 @@ button { cursor: pointer; }
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, auto));
   gap: 14px;
   justify-items: center; /* центрирует сами карточки внутри их ячеек */
   max-width: 800px;      /* ограничивает общую ширину сетки (можно поменять) */
