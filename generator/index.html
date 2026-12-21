@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1115">
+  <title>wmkrix app — Direct Link Generator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1115;
+      --card: #181b21;
+      --card-soft: #20242d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2a2f3a;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --input-bg: #111318;
+      --success: #22c55e;
+      --danger: #fb7185;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .32);
+    }
+    body[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --card-soft: #f8fafc;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --input-bg: #f9fafb;
+      --shadow: 0 20px 55px rgba(15, 23, 42, .10);
+    }
+    body.new-year {
+      --accent: #d6ad55;
+      --accent-hover: #bd8e32;
+      --success: #36b37e;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(225, 29, 72, .13), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      transition: background .25s ease, color .25s ease;
+    }
+    body.new-year {
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(214, 173, 85, .17), transparent 55%),
+        radial-gradient(ellipse at 100% 100%, rgba(22, 101, 52, .12), transparent 45%),
+        var(--bg);
+    }
+    .garland {
+      display: none;
+      position: fixed;
+      z-index: 4;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 18px;
+      pointer-events: none;
+      border-top: 2px solid rgba(22, 101, 52, .75);
+      background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(22, 101, 52, .8) 23px 25px, transparent 26px 48px);
+      opacity: .9;
+    }
+    .garland::after {
+      content: "";
+      position: absolute;
+      inset: 5px 0 auto;
+      height: 9px;
+      background: radial-gradient(circle, #facc15 0 3px, transparent 4px) 0 0 / 48px 9px repeat-x,
+                  radial-gradient(circle, #ef4444 0 3px, transparent 4px) 24px 0 / 48px 9px repeat-x;
+      filter: drop-shadow(0 0 5px rgba(250, 204, 21, .55));
+    }
+    body.new-year .garland { display: block; }
+    .snow-layer { display: none; position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+    body.new-year .snow-layer { display: block; }
+    .snowflake { position: absolute; top: -24px; color: rgba(255,255,255,.82); text-shadow: 0 0 9px rgba(255,255,255,.45); animation: snowfall linear infinite; user-select: none; }
+    @keyframes snowfall { to { transform: translate3d(35px, 110vh, 0) rotate(360deg); } }
+    .page { position: relative; z-index: 1; width: min(100%, 760px); margin: 0 auto; }
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 10px auto 26px; padding: 0 2px 16px; border-bottom: 1px solid var(--border); }
+    .logo { font-size: 19px; font-weight: 850; letter-spacing: -.7px; white-space: nowrap; }
+    .logo span { color: var(--accent); }
+    .header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    button { font: inherit; }
+    .small-btn { min-height: 38px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font-size: 12px; font-weight: 650; cursor: pointer; transition: border-color .15s ease, transform .15s ease, background .15s ease; }
+    .small-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .card { padding: clamp(22px, 5vw, 34px); border: 1px solid var(--border); border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 20px; height: 2px; border-radius: 3px; background: currentColor; }
+    h1 { margin: 0 0 9px; font-size: clamp(25px, 5vw, 32px); line-height: 1.12; letter-spacing: -.8px; }
+    .subtitle { max-width: 590px; margin: 0 0 24px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .services { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+    .service { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--card-soft); color: var(--muted); font-size: 11px; font-weight: 700; }
+    .service-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 9px color-mix(in srgb, var(--accent) 55%, transparent); }
+    .field-label { display: block; margin: 0 0 8px; color: var(--text); font-size: 13px; font-weight: 700; }
+    .url-input, .url-output { display: block; width: 100%; min-height: 49px; padding: 13px 14px; border: 1px solid var(--border); border-radius: 12px; outline: none; background: var(--input-bg); color: var(--text); font: inherit; font-size: 14px; line-height: 1.4; transition: border-color .15s ease, box-shadow .15s ease; }
+    .url-input:focus, .url-output:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+    .url-input::placeholder, .url-output::placeholder { color: var(--muted); opacity: .78; }
+    .button-row { display: flex; gap: 10px; margin: 12px 0 22px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 47px; padding: 12px 17px; border: 1px solid transparent; border-radius: 12px; font-size: 13px; font-weight: 750; cursor: pointer; transition: transform .15s ease, background .15s ease, border-color .15s ease, opacity .15s ease; }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { cursor: not-allowed; opacity: .48; }
+    .btn-primary { flex: 1; background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-secondary { background: var(--card-soft); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--accent); }
+    .result-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .result-head .field-label { margin: 0; }
+    .result-tag { color: var(--muted); font-size: 11px; }
+    .result-actions { display: flex; gap: 9px; margin-top: 10px; }
+    .result-actions .btn { flex: 1; }
+    .open-link { display: none; margin-top: 11px; color: var(--accent); font-size: 12px; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+    .open-link.visible { display: inline-block; }
+    .status { display: none; margin-top: 17px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--card-soft); color: var(--muted); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+    .status.visible { display: block; }
+    .status.success { border-color: rgba(34, 197, 94, .35); color: var(--success); }
+    .status.error { border-color: rgba(251, 113, 133, .35); color: var(--danger); }
+    .status.info { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); color: var(--text); }
+    .footnote { margin: 22px 0 0; padding-top: 17px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .footer { margin: 18px 0 0; color: var(--muted); text-align: center; font-size: 11px; }
+    .spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 560px) {
+      body { padding: 15px; }
+      .header { align-items: flex-start; flex-direction: column; margin-top: 4px; }
+      .header-actions { justify-content: flex-start; }
+      .button-row, .result-actions { flex-direction: column; }
+      .btn { width: 100%; }
+      .card { border-radius: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="garland" aria-hidden="true"></div>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <div class="page">
+    <header class="header">
+      <div class="logo">wmkrix <span>app</span></div>
+      <div class="header-actions">
+        <button class="small-btn" id="themeToggle" type="button"></button>
+        <button class="small-btn" id="newYearToggle" type="button"></button>
+      </div>
+    </header>
+
+    <main class="card">
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="title"></h1>
+      <p class="subtitle" id="subtitle"></p>
+
+      <div class="services" aria-label="Supported services">
+        <span class="service"><i class="service-dot"></i>Google Drive</span>
+        <span class="service"><i class="service-dot"></i>Yandex Disk</span>
+        <span class="service"><i class="service-dot"></i>Dropbox</span>
+        <span class="service"><i class="service-dot"></i>Mail.ru Cloud</span>
+      </div>
+
+      <label class="field-label" id="inputLabel" for="sourceUrl"></label>
+      <input class="url-input" id="sourceUrl" type="url" inputmode="url" autocomplete="url" spellcheck="false">
+      <div class="button-row">
+        <button class="btn btn-primary" id="generateBtn" type="button"></button>
+        <button class="btn btn-secondary" id="clearBtn" type="button"></button>
+      </div>
+
+      <div class="result-head">
+        <label class="field-label" id="outputLabel" for="resultUrl"></label>
+        <span class="result-tag" id="resultTag"></span>
+      </div>
+      <input class="url-output" id="resultUrl" type="text" readonly spellcheck="false">
+      <div class="result-actions">
+        <button class="btn btn-secondary" id="copyBtn" type="button" disabled></button>
+        <button class="btn btn-secondary" id="openBtn" type="button" disabled></button>
+      </div>
+      <a class="open-link" id="resultAnchor" target="_blank" rel="noopener noreferrer"></a>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+
+      <p class="footnote" id="footnote"></p>
+    </main>
+    <div class="footer" id="footer"></div>
+  </div>
+
+  <script>
+    const text = {
+      eyebrow: "DIRECT LINK TOOL",
+      title: "\u0413\u0435\u043d\u0435\u0440\u0430\u0442\u043e\u0440 \u043f\u0440\u044f\u043c\u044b\u0445 \u0441\u0441\u044b\u043b\u043e\u043a",
+      subtitle: "\u0412\u0441\u0442\u0430\u0432\u044c\u0442\u0435 \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u0443\u044e \u0441\u0441\u044b\u043b\u043a\u0443 \u043d\u0430 \u0444\u0430\u0439\u043b \u2014 \u0433\u0435\u043d\u0435\u0440\u0430\u0442\u043e\u0440 \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0438\u0442 \u0441\u0435\u0440\u0432\u0438\u0441 \u0438 \u043f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u0438\u0442 \u0441\u0441\u044b\u043b\u043a\u0443 \u043d\u0430 \u043f\u0440\u044f\u043c\u043e\u0435 \u0441\u043a\u0430\u0447\u0438\u0432\u0430\u043d\u0438\u0435.",
+      inputLabel: "\u041f\u0443\u0431\u043b\u0438\u0447\u043d\u0430\u044f \u0441\u0441\u044b\u043b\u043a\u0430",
+      inputPlaceholder: "\u0412\u0441\u0442\u0430\u0432\u044c\u0442\u0435 \u0441\u0441\u044b\u043b\u043a\u0443 Google Drive, Yandex, Dropbox \u0438\u043b\u0438 Mail.ru...",
+      generate: "\u0421\u0433\u0435\u043d\u0435\u0440\u0438\u0440\u043e\u0432\u0430\u0442\u044c",
+      clear: "\u041e\u0447\u0438\u0441\u0442\u0438\u0442\u044c",
+      outputLabel: "\u041f\u0440\u044f\u043c\u0430\u044f \u0441\u0441\u044b\u043b\u043a\u0430",
+      outputPlaceholder: "\u0417\u0434\u0435\u0441\u044c \u043f\u043e\u044f\u0432\u0438\u0442\u0441\u044f \u0433\u043e\u0442\u043e\u0432\u0430\u044f \u0441\u0441\u044b\u043b\u043a\u0430",
+      copy: "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c",
+      open: "\u041e\u0442\u043a\u0440\u044b\u0442\u044c",
+      resultTag: "DIRECT URL",
+      footnote: "Google Drive: \u0444\u0430\u0439\u043b \u0434\u043e\u043b\u0436\u0435\u043d \u0431\u044b\u0442\u044c \u043e\u0442\u043a\u0440\u044b\u0442 \u0434\u043b\u044f \u0432\u0441\u0435\u0445, \u0443 \u043a\u043e\u0433\u043e \u0435\u0441\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0430. \u0421\u0441\u044b\u043b\u043a\u0438 \u042f\u043d\u0434\u0435\u043a\u0441 \u0414\u0438\u0441\u043a\u0430 \u0438 Mail.ru \u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0435. \u0414\u043b\u044f Mail.ru \u043d\u0443\u0436\u0435\u043d PHP-\u0444\u0430\u0439\u043b resolve.php \u0440\u044f\u0434\u043e\u043c \u0441 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435\u0439.",
+      footer: "wmkrix app \u00b7 Direct links",
+      themeLight: "\u0421\u0432\u0435\u0442\u043b\u0430\u044f \u0442\u0435\u043c\u0430",
+      themeDark: "\u0422\u0451\u043c\u043d\u0430\u044f \u0442\u0435\u043c\u0430",
+      holidayOn: "\u2744 \u041d\u043e\u0432\u043e\u0433\u043e\u0434\u043d\u0438\u0439 \u0440\u0435\u0436\u0438\u043c: \u0432\u043a\u043b",
+      holidayOff: "\u2744 \u041d\u043e\u0432\u043e\u0433\u043e\u0434\u043d\u0438\u0439 \u0440\u0435\u0436\u0438\u043c: \u0432\u044b\u043a\u043b",
+      enterUrl: "\u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u0432\u0441\u0442\u0430\u0432\u044c\u0442\u0435 \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u0443\u044e \u0441\u0441\u044b\u043b\u043a\u0443.",
+      processing: "\u041e\u0431\u0440\u0430\u0431\u0430\u0442\u044b\u0432\u0430\u0435\u043c \u0441\u0441\u044b\u043b\u043a\u0443...",
+      ready: "\u0413\u043e\u0442\u043e\u0432\u043e. \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435, \u0447\u0442\u043e \u0444\u0430\u0439\u043b \u043e\u0442\u043a\u0440\u044b\u0442 \u043f\u043e \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u043e\u0439 \u0441\u0441\u044b\u043b\u043a\u0435.",
+      copied: "\u0421\u0441\u044b\u043b\u043a\u0430 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u0430.",
+      copyFail: "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c. \u0412\u044b\u0434\u0435\u043b\u0438\u0442\u0435 \u0441\u0441\u044b\u043b\u043a\u0443 \u0432 \u043f\u043e\u043b\u0435 \u0438 \u0441\u043a\u043e\u043f\u0438\u0440\u0443\u0439\u0442\u0435 \u0432\u0440\u0443\u0447\u043d\u0443\u044e.",
+      badUrl: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u0443\u044e HTTP-\u0441\u0441\u044b\u043b\u043a\u0443.",
+      unsupported: "\u042d\u0442\u043e\u0442 \u0441\u0435\u0440\u0432\u0438\u0441 \u043f\u043e\u043a\u0430 \u043d\u0435 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044f. \u041f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044e\u0442\u0441\u044f Google Drive, Yandex Disk, Dropbox \u0438 Mail.ru Cloud.",
+      googleFolder: "\u0421\u0441\u044b\u043b\u043a\u0438 \u043d\u0430 \u043f\u0430\u043f\u043a\u0438 Google Drive \u043d\u0435 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044e\u0442\u0441\u044f. \u041d\u0443\u0436\u043d\u0430 \u0441\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0444\u0430\u0439\u043b.",
+      googlePublic: "Google Drive: \u0443\u0431\u0435\u0434\u0438\u0442\u0435\u0441\u044c, \u0447\u0442\u043e \u0434\u043e\u0441\u0442\u0443\u043f \u043a \u0444\u0430\u0439\u043b\u0443 \u043e\u0442\u043a\u0440\u044b\u0442 \u0432\u0441\u0435\u043c \u043f\u043e \u0441\u0441\u044b\u043b\u043a\u0435.",
+      mailruBackend: "Mail.ru: \u0434\u043b\u044f \u0433\u0435\u043d\u0435\u0440\u0430\u0446\u0438\u0438 \u043d\u0443\u0436\u0435\u043d resolve.php. \u0417\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u0435 index.html \u0438 resolve.php \u0432 \u043e\u0434\u043d\u0443 \u043f\u0430\u043f\u043a\u0443 PHP-\u0445\u043e\u0441\u0442\u0438\u043d\u0433\u0430.",
+      mailruTemporary: "Mail.ru \u0432\u044b\u0434\u0430\u0451\u0442 \u0432\u0440\u0435\u043c\u0435\u043d\u043d\u0443\u044e \u0441\u0441\u044b\u043b\u043a\u0443. \u041e\u043d\u0430 \u043c\u043e\u0436\u0435\u0442 \u0438\u0441\u0442\u0435\u0447\u044c \u0447\u0435\u0440\u0435\u0437 \u043d\u0435\u043a\u043e\u0442\u043e\u0440\u043e\u0435 \u0432\u0440\u0435\u043c\u044f.",
+      yandexFail: "\u042f\u043d\u0434\u0435\u043a\u0441 \u0414\u0438\u0441\u043a \u043d\u0435 \u0432\u0435\u0440\u043d\u0443\u043b \u0441\u0441\u044b\u043b\u043a\u0443. \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u044b\u0439 \u0434\u043e\u0441\u0442\u0443\u043f \u0438\u043b\u0438 \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0447\u0435\u0440\u0435\u0437 PHP-\u043e\u0431\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a.",
+      failed: "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u043f\u0440\u044f\u043c\u0443\u044e \u0441\u0441\u044b\u043b\u043a\u0443. \u0412\u043e\u0437\u043c\u043e\u0436\u043d\u043e, \u0444\u0430\u0439\u043b \u043d\u0435 \u043e\u0442\u043a\u0440\u044b\u0442 \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u043e.",
+      provider: "\u0421\u0435\u0440\u0432\u0438\u0441: "
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const sourceInput = $('sourceUrl');
+    const resultInput = $('resultUrl');
+    const generateBtn = $('generateBtn');
+    const copyBtn = $('copyBtn');
+    const openBtn = $('openBtn');
+    const statusBox = $('status');
+    const resultAnchor = $('resultAnchor');
+    let currentResult = '';
+    let currentProvider = '';
+
+    function applyText() {
+      $('eyebrow').textContent = text.eyebrow;
+      $('title').textContent = text.title;
+      $('subtitle').textContent = text.subtitle;
+      $('inputLabel').textContent = text.inputLabel;
+      sourceInput.placeholder = text.inputPlaceholder;
+      $('generateBtn').textContent = text.generate;
+      $('clearBtn').textContent = text.clear;
+      $('outputLabel').textContent = text.outputLabel;
+      resultInput.placeholder = text.outputPlaceholder;
+      $('copyBtn').textContent = text.copy;
+      $('openBtn').textContent = text.open;
+      $('resultTag').textContent = text.resultTag;
+      $('footnote').textContent = text.footnote;
+      $('footer').textContent = text.footer;
+      updateThemeButton();
+      updateHolidayButton();
+    }
+
+    function updateThemeButton() {
+      $('themeToggle').textContent = document.body.dataset.theme === 'dark' ? text.themeLight : text.themeDark;
+    }
+    function updateHolidayButton() {
+      $('newYearToggle').textContent = document.body.classList.contains('new-year') ? text.holidayOn : text.holidayOff;
+    }
+    function setStatus(message, type = 'info') {
+      statusBox.textContent = message;
+      statusBox.className = 'status visible ' + type;
+    }
+    function clearStatus() {
+      statusBox.textContent = '';
+      statusBox.className = 'status';
+    }
+    function setBusy(busy) {
+      generateBtn.disabled = busy;
+      generateBtn.innerHTML = busy ? '<span class="spinner" aria-hidden="true"></span>' + text.processing : text.generate;
+    }
+    function clearResult() {
+      currentResult = '';
+      currentProvider = '';
+      resultInput.value = '';
+      copyBtn.disabled = true;
+      openBtn.disabled = true;
+      resultAnchor.removeAttribute('href');
+      resultAnchor.classList.remove('visible');
+      clearStatus();
+    }
+
+    function parseHttpUrl(raw) {
+      let value = raw.trim();
+      if (!value) throw new Error('empty');
+      if (!/^https?:\/\//i.test(value)) value = 'https://' + value;
+      let url;
+      try { url = new URL(value); } catch (_) { throw new Error('bad_url'); }
+      if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) throw new Error('bad_url');
+      return url;
+    }
+    function hostIs(host, domain) { return host === domain || host.endsWith('.' + domain); }
+    function detectProvider(url) {
+      const host = url.hostname.toLowerCase();
+      if (host === 'disk.yandex.ru' || host === 'disk.yandex.com' || host === 'disk.360.yandex.ru' || host === 'yadi.sk') return 'yandex';
+      if (host === 'cloud.mail.ru') return 'mailru';
+      if (hostIs(host, 'dropbox.com') || hostIs(host, 'dropboxusercontent.com')) return 'dropbox';
+      if (host === 'drive.google.com' || host === 'docs.google.com' || host === 'drive.usercontent.google.com') return 'google';
+      return '';
+    }
+
+    function googleDirectUrl(source) {
+      const host = source.hostname.toLowerCase();
+      const path = source.pathname;
+      const docMatch = path.match(/\/(document|spreadsheets|presentation|drawings)\/d\/([A-Za-z0-9_-]+)/);
+      let id = docMatch ? docMatch[2] : '';
+      if (!id) {
+        const fileMatch = path.match(/\/file\/d\/([A-Za-z0-9_-]+)/);
+        if (fileMatch) id = fileMatch[1];
+      }
+      if (!id) id = source.searchParams.get('id') || source.searchParams.get('fileId') || '';
+      if (!id && /\/folders\//.test(path)) throw new Error('google_folder');
+      if (!id || !/^[A-Za-z0-9_-]+$/.test(id)) throw new Error('google_id');
+
+      let direct;
+      if (docMatch && host === 'docs.google.com') {
+        const type = docMatch[1];
+        const exportFormats = { document: 'pdf', spreadsheets: 'xlsx', presentation: 'pptx', drawings: 'png' };
+        const format = exportFormats[type];
+        direct = new URL('https://docs.google.com/' + type + '/d/' + id + '/export');
+        if (type === 'presentation') direct.pathname += '/pptx';
+        else direct.searchParams.set('format', format);
+      } else {
+        direct = new URL('https://drive.google.com/uc');
+        direct.searchParams.set('export', 'download');
+        direct.searchParams.set('id', id);
+      }
+      const resourceKey = source.searchParams.get('resourcekey') || source.searchParams.get('resourceKey');
+      if (resourceKey) direct.searchParams.set('resourcekey', resourceKey);
+      return direct.href;
+    }
+
+    function dropboxDirectUrl(source) {
+      const result = new URL(source.href);
+      if (hostIs(result.hostname.toLowerCase(), 'dropboxusercontent.com')) return result.href;
+      result.searchParams.delete('raw');
+      result.searchParams.set('dl', '1');
+      return result.href;
+    }
+
+    async function callResolver(sourceUrl) {
+      const endpoint = new URL('./resolve.php', window.location.href);
+      const response = await fetch(endpoint.href, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ url: sourceUrl }),
+        cache: 'no-store'
+      });
+      let data;
+      try { data = await response.json(); } catch (_) { throw new Error('resolver_missing'); }
+      if (!response.ok || !data || !data.url) throw new Error(data && data.error ? data.error : 'resolver_failed');
+      return data;
+    }
+
+    async function yandexDirectUrl(source) {
+      const api = new URL('https://cloud-api.yandex.net/v1/disk/public/resources/download');
+      api.searchParams.set('public_key', source.href);
+      try {
+        const response = await fetch(api.href, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+        const data = await response.json();
+        if (!response.ok || !data.href) throw new Error('yandex_api');
+        return { url: data.href, temporary: true };
+      } catch (_) {
+        try { return await callResolver(source.href); }
+        catch (__) { throw new Error('yandex_api'); }
+      }
+    }
+
+    async function resolve(source) {
+      const provider = detectProvider(source);
+      if (!provider) throw new Error('unsupported');
+      if (provider === 'google') return { provider, url: googleDirectUrl(source), temporary: false };
+      if (provider === 'dropbox') return { provider, url: dropboxDirectUrl(source), temporary: false };
+      if (provider === 'yandex') return { provider, ...(await yandexDirectUrl(source)) };
+      if (provider === 'mailru') return { provider, ...(await callResolver(source.href)) };
+      throw new Error('unsupported');
+    }
+
+    function providerName(provider) {
+      return ({ google: 'Google Drive', yandex: 'Yandex Disk', dropbox: 'Dropbox', mailru: 'Mail.ru Cloud' })[provider] || '';
+    }
+
+    async function generate() {
+      clearStatus();
+      const raw = sourceInput.value.trim();
+      if (!raw) { setStatus(text.enterUrl, 'error'); sourceInput.focus(); return; }
+      setBusy(true);
+      clearResult();
+      setStatus(text.processing, 'info');
+      try {
+        const source = parseHttpUrl(raw);
+        const result = await resolve(source);
+        if (!result.url || !/^https:\/\//i.test(result.url)) throw new Error('invalid_result');
+        currentResult = result.url;
+        currentProvider = result.provider;
+        resultInput.value = currentResult;
+        copyBtn.disabled = false;
+        openBtn.disabled = false;
+        resultAnchor.href = currentResult;
+        resultAnchor.textContent = currentResult;
+        resultAnchor.classList.add('visible');
+        let message = text.provider + providerName(currentProvider) + '. ' + text.ready;
+        if (currentProvider === 'google') message += ' ' + text.googlePublic;
+        if (currentProvider === 'mailru') message += ' ' + text.mailruTemporary;
+        setStatus(message, 'success');
+      } catch (error) {
+        if (error.message === 'empty') setStatus(text.enterUrl, 'error');
+        else if (error.message === 'bad_url') setStatus(text.badUrl, 'error');
+        else if (error.message === 'unsupported') setStatus(text.unsupported, 'error');
+        else if (error.message === 'google_folder') setStatus(text.googleFolder, 'error');
+        else if (['resolver_missing', 'resolver_failed', 'mailru_not_resolved', 'curl_required', 'mailru_page_unavailable', 'mailru_public_file_required'].includes(error.message)) setStatus(text.mailruBackend, 'error');
+        else if (error.message === 'yandex_api') setStatus(text.yandexFail, 'error');
+        else setStatus(text.failed, 'error');
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function copyResult() {
+      if (!currentResult) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(currentResult);
+        else {
+          resultInput.focus();
+          resultInput.select();
+          const ok = document.execCommand('copy');
+          if (!ok) throw new Error('copy_failed');
+        }
+        setStatus(text.copied, 'success');
+      } catch (_) { setStatus(text.copyFail, 'error'); }
+    }
+
+    function makeSnow() {
+      const layer = $('snowLayer');
+      layer.replaceChildren();
+      if (!document.body.classList.contains('new-year')) return;
+      const count = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 34;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = '\u2744';
+        flake.style.left = (Math.random() * 100) + 'vw';
+        flake.style.fontSize = (8 + Math.random() * 10) + 'px';
+        flake.style.opacity = (0.25 + Math.random() * 0.55).toFixed(2);
+        flake.style.animationDuration = (9 + Math.random() * 15) + 's';
+        flake.style.animationDelay = (-Math.random() * 18) + 's';
+        layer.appendChild(flake);
+      }
+    }
+
+    $('themeToggle').addEventListener('click', () => {
+      const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.body.dataset.theme = next;
+      try { localStorage.setItem('wmkrix-theme', next); } catch (_) {}
+      updateThemeButton();
+    });
+    $('newYearToggle').addEventListener('click', () => {
+      document.body.classList.toggle('new-year');
+      try { localStorage.setItem('wmkrix-new-year', document.body.classList.contains('new-year') ? '1' : '0'); } catch (_) {}
+      updateHolidayButton();
+      makeSnow();
+    });
+    generateBtn.addEventListener('click', generate);
+    $('clearBtn').addEventListener('click', () => {
+      sourceInput.value = '';
+      clearResult();
+      sourceInput.focus();
+    });
+    copyBtn.addEventListener('click', copyResult);
+    openBtn.addEventListener('click', () => { if (currentResult) window.open(currentResult, '_blank', 'noopener,noreferrer'); });
+    sourceInput.addEventListener('keydown', (event) => { if (event.key === 'Enter') generate(); });
+
+    try {
+      const savedTheme = localStorage.getItem('wmkrix-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.body.dataset.theme = savedTheme;
+      if (localStorage.getItem('wmkrix-new-year') === '1') document.body.classList.add('new-year');
+    } catch (_) {}
+    applyText();
+    makeSnow();
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
