@@ -2,21 +2,62 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Генератор паролей — wmkrix app</title>
   <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     :root { --bg: #0f1115; --card: #181b20; --text: #f3f4f6; --sub: #9ca3af; --border: #262a32; --accent: #3b82f6; }
     body.light { --bg: #f4f5f7; --card: #ffffff; --text: #111827; --sub: #6b7280; --border: #e5e7eb; }
-    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; transition: .2s; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; width: 320px; }
+    
+    /* Базовые стили (ПК) */
+    body { 
+      font-family: system-ui, -apple-system, sans-serif; 
+      background: var(--bg); 
+      color: var(--text); 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      min-height: 100dvh; 
+      margin: 0; 
+      padding: 16px;
+      transition: .2s; 
+    }
+    .card { 
+      background: var(--card); 
+      border: 1px solid var(--border); 
+      border-radius: 16px; 
+      padding: 20px; 
+      width: 100%; 
+      max-width: 340px; 
+    }
     .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .top h3 { margin: 0; font-size: 18px; }
-    .theme-btn { background: none; border: 1px solid var(--border); color: var(--sub); border-radius: 8px; padding: 4px 8px; cursor: pointer; font-size: 12px; }
+    .theme-btn { background: none; border: 1px solid var(--border); color: var(--sub); border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 12px; }
     .res { display: flex; gap: 8px; margin-bottom: 14px; }
-    input[type="text"] { flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 10px; font-size: 15px; outline: none; }
-    .row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--sub); margin: 10px 0; }
-    button.main { width: 100%; background: var(--accent); color: #fff; border: none; padding: 10px; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 8px; }
-    button.copy { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 0 12px; cursor: pointer; }
-    button:hover { opacity: .9; }
+    input[type="text"] { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 10px; font-size: 15px; font-family: ui-monospace, monospace; outline: none; }
+    .row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--sub); margin: 10px 0; cursor: pointer; user-select: none; }
+    input[type="range"], input[type="checkbox"] { accent-color: var(--accent); cursor: pointer; }
+    button.main { width: 100%; background: var(--accent); color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    button.copy { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 0 12px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    
+    /* Ховер только для устройств с мышью (ПК) */
+    @media (hover: hover) {
+      button:hover, .theme-btn:hover { opacity: .88; }
+    }
+    button:active { transform: scale(0.98); }
+
+    /* Адаптация под смартфоны и планшеты */
+    @media (max-width: 480px) {
+      .card { max-width: 100%; border-radius: 20px; padding: 22px 18px; }
+      .top h3 { font-size: 20px; }
+      .theme-btn { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+      input[type="text"] { padding: 12px; font-size: 16px; border-radius: 12px; }
+      button.copy { padding: 0 16px; font-size: 14px; border-radius: 12px; }
+      .row { font-size: 16px; margin: 14px 0; }
+      input[type="checkbox"] { width: 20px; height: 20px; }
+      input[type="range"] { width: 55%; height: 24px; }
+      button.main { padding: 14px; font-size: 16px; border-radius: 12px; margin-top: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -29,10 +70,13 @@
 
   <div class="res">
     <input type="text" id="out" readonly>
-    <button class="copy" onclick="navigator.clipboard.writeText(out.value)">Копия</button>
+    <button class="copy" id="copyBtn" onclick="copyPass()">Копия</button>
   </div>
 
-  <div class="row"><span>Длина: <b id="val" style="color:var(--text)">12</b></span><input type="range" id="len" min="4" max="32" value="12" oninput="val.textContent=this.value"></div>
+  <div class="row">
+    <span>Длина: <b id="val" style="color:var(--text)">12</b></span>
+    <input type="range" id="len" min="4" max="32" value="12" oninput="val.textContent=this.value">
+  </div>
   <label class="row"><span>Заглавные (A-Z)</span><input type="checkbox" id="up" checked></label>
   <label class="row"><span>Цифры (0-9)</span><input type="checkbox" id="num" checked></label>
   <label class="row"><span>Символы (!@#$%)</span><input type="checkbox" id="sym" checked></label>
@@ -44,6 +88,11 @@
   const gen = () => {
     let chars = 'abcdefghijklmnopqrstuvwxyz' + (up.checked ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : '') + (num.checked ? '0123456789' : '') + (sym.checked ? '!@#$%^&*_+-=' : '');
     out.value = Array.from(crypto.getRandomValues(new Uint32Array(len.value)), x => chars[x % chars.length]).join('');
+  };
+  const copyPass = () => {
+    navigator.clipboard.writeText(out.value);
+    copyBtn.textContent = 'Готово';
+    setTimeout(() => copyBtn.textContent = 'Копия', 1200);
   };
   gen();
 </script>
