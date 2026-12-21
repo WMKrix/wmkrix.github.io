@@ -147,11 +147,16 @@ button { cursor: pointer; }
   margin-bottom: 12px;
 }
 .section-heading h2 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
+
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+  justify-items: center; /* центрирует сами карточки внутри их ячеек */
+  max-width: 800px;      /* ограничивает общую ширину сетки (можно поменять) */
+  margin: 0 auto;        /* ставит всю сетку ровно по центру экрана */
 }
+
 .category-button {
   min-height: 58px;
   padding: 12px 18px;
