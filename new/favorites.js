@@ -9,7 +9,7 @@
   const JSZIP_LOCAL = new URL('jszip.min.js', document.currentScript?.src || document.baseURI).href;
   // Необязательно: URL собственного развёрнутого zip-proxy.mjs, без параметров.
   // Пример: 'https://wmkrix-zip.example.workers.dev/'
-  const ZIP_PROXY = '';
+  const ZIP_PROXY = 'https://wmkrix-zip.kirill590kuragin590.workers.dev';
   const MAIN_ATTRS = ['data-primary-url', 'data-primary-href', 'data-main-url',
     'data-main-href', 'data-download-url', 'data-download-href'];
   const LINK_ATTRS = ['href', 'data-href', 'data-url', ...MAIN_ATTRS,
