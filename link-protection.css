@@ -1,0 +1,9 @@
+/* Не затрагивает выделение текста, поиск и прокрутку вне ссылок. */
+a.wmkrix-protected-link,
+a.wmkrix-protected-link * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+a.wmkrix-protected-link { cursor: pointer; }

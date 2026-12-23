@@ -1,0 +1,194 @@
+/* wmkrix app — избранное. Независимые классы, без изменения размеров карточек. */
+.catalog .app { position: relative; }
+
+.wmk-fav-star {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--border, #ffffff20);
+  border-radius: 12px;
+  background: var(--surface, #191214);
+  color: var(--muted, #cbb9bd);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  transition: color .18s, border-color .18s, background .18s, box-shadow .18s;
+}
+.wmk-fav-star::before { content: "\2606"; font-size: 25px; line-height: 1; }
+.wmk-fav-star[aria-pressed="true"] {
+  color: #ffd166;
+  border-color: rgba(255, 209, 102, .55);
+  background: rgba(255, 193, 70, .13);
+  box-shadow: 0 0 13px rgba(255, 193, 70, .15);
+}
+.wmk-fav-star[aria-pressed="true"]::before { content: "\2605"; }
+:root[data-theme="light"] .wmk-fav-star[aria-pressed="true"] {
+  color: #a66c00;
+  border-color: rgba(166, 108, 0, .46);
+  background: rgba(255, 193, 70, .20);
+}
+@media (hover: hover) {
+  .wmk-fav-star:hover { border-color: var(--accent, #ff515b); }
+}
+.wmk-fav-star:focus-visible { outline-offset: 2px; }
+
+#wmk-fav-panel {
+  --fav-glass: rgba(30, 17, 21, .79);
+  --fav-outline: rgba(255, 255, 255, .20);
+  --fav-action: rgba(255, 255, 255, .075);
+  --fav-accent: rgba(185, 19, 37, .64);
+  --fav-progress: rgba(255, 255, 255, .14);
+  position: fixed;
+  z-index: 9999;
+  left: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 12px;
+  border: 1px solid var(--fav-outline);
+  border-radius: 20px;
+  background: var(--fav-glass);
+  color: var(--text, #fff5f5);
+  font: inherit;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .26);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity .24s ease, transform .24s ease, visibility 0s linear .24s;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+:root[data-theme="light"] #wmk-fav-panel {
+  --fav-glass: rgba(255, 249, 247, .83);
+  --fav-outline: rgba(158, 52, 67, .25);
+  --fav-action: rgba(185, 19, 37, .07);
+  --fav-accent: rgba(185, 19, 37, .82);
+  --fav-progress: rgba(185, 19, 37, .15);
+  box-shadow: 0 12px 34px rgba(90, 30, 40, .15);
+}
+#wmk-fav-panel.wmk-fav-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+#wmk-fav-panel .wmk-fav-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+#wmk-fav-panel .wmk-fav-title { display: grid; gap: 1px; min-width: 0; }
+#wmk-fav-panel .wmk-fav-title strong { font-size: 14px; line-height: 1.3; }
+#wmk-fav-panel .wmk-fav-count { font-size: 12px; color: var(--muted, #cbb9bd); font-variant-numeric: tabular-nums; }
+#wmk-fav-panel .wmk-fav-actions { display: flex; gap: 8px; }
+#wmk-fav-panel button {
+  font-family: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#wmk-fav-panel .wmk-fav-close,
+#wmk-fav-panel .wmk-fav-action {
+  border: 1px solid var(--fav-outline);
+  background: var(--fav-action);
+  color: var(--text, #fff5f5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: border-color .18s, filter .18s;
+}
+#wmk-fav-panel .wmk-fav-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+}
+#wmk-fav-panel .wmk-fav-action {
+  --wmk-fav-progress: 0%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  border-radius: 12px;
+  padding: 7px 4px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+#wmk-fav-panel .wmk-fav-direct { background: var(--fav-accent); color: #fff; }
+#wmk-fav-panel .wmk-fav-action::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: var(--wmk-fav-progress);
+  background: var(--fav-progress);
+  pointer-events: none;
+  transition: width .18s linear;
+}
+#wmk-fav-panel .wmk-fav-sub { display: block; margin-top: 3px; font-size: 11px; font-weight: 500; color: var(--muted, #cbb9bd); }
+#wmk-fav-panel .wmk-fav-status {
+  margin: 8px 0 0;
+  color: var(--muted, #cbb9bd);
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#wmk-fav-panel .wmk-fav-status:empty { display: none; }
+#wmk-fav-panel button:disabled { cursor: default; opacity: .85; }
+@media (hover: hover) {
+  #wmk-fav-panel button:not(:disabled):hover { border-color: var(--accent, #ff515b); filter: brightness(1.08); }
+}
+#wmk-fav-panel button:focus-visible { outline-offset: 2px; }
+@media (max-width: 768px) {
+  #wmk-fav-panel {
+    left: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 360px;
+    transform: translate(-50%, 12px);
+  }
+  #wmk-fav-panel.wmk-fav-visible { transform: translateX(-50%); }
+}
+@media (max-width: 480px) {
+  .wmk-fav-star { top: 5px; right: 5px; width: 32px; height: 32px; border-radius: 10px; }
+  .wmk-fav-star::before { font-size: 23px; }
+}
+/* На очень узком экране звезда не закрывает иконку приложения. */
+@media (max-width: 340px) {
+  .wmk-fav-star { top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 9px; }
+  .wmk-fav-star::before { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #wmk-fav-panel, #wmk-fav-panel *, .wmk-fav-star { transition: none !important; }
+}
