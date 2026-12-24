@@ -289,8 +289,6 @@
   const STORAGE_KEY = 'wmkrix-favorites-v1';
   const DOWNLOAD_DELAY = 950;
   const JSZIP_CDN = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
-  const JSZIP_LOCAL = new URL('jszip.min.js', document.currentScript?.src || document.baseURI).href;
-  const ZIP_PROXY = 'https://wmkrix-zip.kirill590kuragin590.workers.dev';
   const MAIN_ATTRS = ['data-primary-url', 'data-primary-href', 'data-main-url', 'data-main-href', 'data-download-url', 'data-download-href'];
   const LINK_ATTRS = ['href', 'data-href', 'data-url', ...MAIN_ATTRS, 'data-link', 'data-download', 'data-src'];
   const cards = new Map();
@@ -409,6 +407,36 @@
     saveSelection();
     render();
   }
+
+  async function handleDirect() {
+    const items = snapshot();
+    if (!items.length) return;
+    job = { type: 'direct', percent: 0, label: 'Запуск...' };
+    render();
+
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      job.percent = Math.round(((i + 1) / items.length) * 100);
+      job.label = `Скачивание ${i + 1}/${items.length}`;
+      render();
+
+      const a = document.createElement('a');
+      a.href = item.url.href;
+      a.target = '_blank';
+      if (item.filename) a.download = item.filename;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      await delay(DOWNLOAD_DELAY);
+    }
+
+    job = null;
+    setStatus('');
+    render();
+  }
+
+  direct.addEventListener('click', handleDirect);
 
   function init() {
     document.querySelectorAll('.catalog .app-grid .app').forEach(card => {
