@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="wmkrix app — каталог модов и приложений.">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <title>wmkrix sims 4 mods</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      if (localStorage.getItem('wmkrix-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch (_) {}
+  </script>
+</head>
+<body>
+  <header class="header wrap">
+    <button class="theme" id="theme" type="button" aria-label="Переключить тему" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" />
+      </svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M20.5 15.5A9 9 0 0 1 8.5 3.5 9 9 0 1 0 20.5 15.5Z" />
+      </svg>
+      <span id="themeText">Светлая тема</span>
+    </button>
+    <span class="header-note">ANDROID / WINDOWS</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">КАТАЛОГ МОДОВ ДЛЯ SIMS 4</span>
+      <h1>wmkrix MODS</h1>
+      <p>Все моды в одном месте.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Поиск модов">
+      <label for="search">Поиск по названию или тегу</label>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 5 5" />
+        </svg>
+        <input id="search" type="search" placeholder="Например: одежда, действия, предметы" autocomplete="off">
+      </div>
+      <p id="count" class="count" aria-live="polite"></p>
+    </section>
+
+    <section class="categories" aria-labelledby="categories-title">
+      <div class="section-heading">
+        <h2 id="categories-title">Категории</h2>
+        <button class="category-reset" id="clearCategory" type="button" hidden>Сбросить фильтр</button>
+      </div>
+      <div class="category-grid">
+        <button class="category-button" type="button" data-category="clothes" aria-pressed="false">Одежда</button>
+        <button class="category-button" type="button" data-category="objects" aria-pressed="false">Предметы</button>
+        <button class="category-button" type="button" data-category="mods" aria-pressed="false">Действия</button>
+        <button class="category-button" type="button" data-category="сonstruction" aria-pressed="false">Строительство</button>
+      </div>
+      <p class="category-hint">Выберите категорию, чтобы отфильтровать карточки. Повторное нажатие покажет все приложения.</p>
+    </section>
+    <p class="demo-note">Сайт в ходе заполнения. Добавлены демонстрационные карточки для проверки каталога.</p>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title"><span class="os-dot windows-dot"></span>Каталог приложений</h2>
+      <div class="app-grid" id="appGrid">
+        
+        <article class="app" data-app-id="parket-checkerboard" data-category="сonstruction" data-tags="сonstruction parket checkerboard строительство паркет полы плитка">
+          <div class="app-cover cover-parket-checkerboard">
+            <img class="app-image" src="/image/parket.webp" alt="Изображение parket checkerboard" loading="lazy" onerror="this.style.display='none'">
+            <h3 class="app-title">Parquet Floor</h3>
+          </div>
+          <div class="app-info">
+            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label real-label">Beta</span></div>
+            <p class="description">Паркет "Checkerboard Parquet Floor by Venerian"<br>Паркетная мозаика в 21 свотче</p>
+            <p class="version">Версии: <strong><br>1.121.372.1020, 1.121.361.1020<br>1.120.117.1030, 1.53.115.1020</strong></p>
+            <div class="app-actions">
+              <a class="download" href="https://drive.google.com/uc?export=download&id=1D8TvFgcJPEmqhoH9rBHlb357ofp7Wz3G">Скачать</a>
+              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="app" data-app-id="cas-backgrounds" data-category="mods" data-tags="sims 4 симс моды cas фоны персонажи создание">
+          <div class="app-cover cover-cas">
+            <img class="app-image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение CAS Backgrounds" loading="lazy" onerror="this.style.display='none'">
+            <h3 class="app-title">CAS Backgrounds</h3>
+          </div>
+          <div class="app-info">
+            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
+            <p class="description">Тестовая карточка с набором фонов для режима создания персонажа. Здесь можно проверить поиск и окно дополнительных фотографий.</p>
+            <p class="version">Версия: <strong>1.0</strong></p>
+            <div class="app-actions">
+              <a class="download demo-download" href="#">Скачать</a>
+              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="app" data-app-id="gameplay-overhaul" data-category="mods" data-tags="sims 4 симс моды геймплей действия игровой процесс">
+          <div class="app-cover cover-gameplay">
+            <img class="app-image" src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение Gameplay Overhaul" loading="lazy" onerror="this.style.display='none'">
+            <h3 class="app-title">Gameplay Overhaul</h3>
+          </div>
+          <div class="app-info">
+            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
+            <p class="description">Демонстрационный мод для раздела игрового процесса. Описание можно заменить на информацию о настоящем моде.</p>
+            <p class="version">Версия: <strong>1.2</strong></p>
+            <div class="app-actions">
+              <a class="download demo-download" href="#">Скачать</a>
+              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="app" data-app-id="everyday-outfit" data-category="clothes" data-tags="sims 4 симс одежда повседневная outfit clothes cas">
+          <div class="app-cover cover-outfit">
+            <img class="app-image" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение Everyday Outfit Pack" loading="lazy" onerror="this.style.display='none'">
+            <h3 class="app-title">Everyday Outfit Pack</h3>
+          </div>
+          <div class="app-info">
+            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
+            <p class="description">Тестовый набор повседневной одежды для персонажей. Карточка показывает, как будут выглядеть длинные названия.</p>
+            <p class="version">Версия: <strong>1.0</strong></p>
+            <div class="app-actions">
+              <a class="download demo-download" href="#">Скачать</a>
+              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="app" data-app-id="streetwear-pack" data-category="clothes" data-tags="sims 4 симс одежда streetwear уличный стиль одежда">
+          <div class="app-cover cover-streetwear">
+            <img class="app-image" src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение Streetwear Pack" loading="lazy" onerror="this.style.display='none'">
+            <h3 class="app-title">Streetwear Pack</h3>
+          </div>
+          <div class="app-info">
+            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
+            <p class="description">Демонстрационная подборка одежды в уличном стиле. Добавьте сюда собственные скриншоты и описание.</p>
+            <p class="version">Версия: <strong>1.1</strong></p>
+            <div class="app-actions">
+              <a class="download demo-download" href="#">Скачать</a>
+              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="app" data-app-id="cozy-living" data-category="objects" data-tags="sims 4 симс предметы мебель интерьер cozy living">
+          <div class="app-cover cover-cozy">
+            <img class="app-image" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение Cozy Living Set" loading="lazy" onerror="this.style.display='none'">
+            <h3 class="app-title">Cozy Living Set</h3>
+          </div>
+          <div class="app-info">
+            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
+            <p class="description">Тестовый комплект предметов для уютной гостиной: мебель, декор и детали интерьера.</p>
+            <p class="version">Версия: <strong>1.0</strong></p>
+            <div class="app-actions">
+              <a class="download demo-download" href="#">Скачать</a>
+              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="app" data-app-id="modern-kitchen" data-category="objects" data-tags="sims 4 симс предметы кухня мебель интерьер kitchen">
+          <div class="app-cover cover-kitchen">
+            <img class="app-image" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение Modern Kitchen Set" loading="lazy" onerror="this.style.display='none'">
+            <h3 class="app-title">Modern Kitchen Set</h3>
+          </div>
+          <div class="app-info">
+            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
+            <p class="description">Демонстрационный набор современной мебели и предметов для кухни. Название и материалы можно заменить.</p>
+            <p class="version">Версия: <strong>1.0</strong></p>
+            <div class="app-actions">
+              <a class="download demo-download" href="#">Скачать</a>
+              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="app" data-app-id="build-buy-objects" data-category="objects" data-tags="sims 4 симс предметы build buy строительство декор">
+          <div class="app-cover cover-buildbuy">
+            <img class="app-image" src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=85" alt="Демонстрационное изображение Build and Buy Objects" loading="lazy" onerror="this.style.display='none'">
+            <h3 class="app-title">Build &amp; Buy Objects</h3>
+          </div>
+          <div class="app-info">
+            <div class="app-meta"><span class="os">The Sims 4</span><span class="demo-label">Демо</span></div>
+            <p class="description">Тестовый набор объектов для строительства и режима покупки. Подходит для проверки карточек в нижнем ряду.</p>
+            <p class="version">Версия: <strong>1.3</strong></p>
+            <div class="app-actions">
+              <a class="download demo-download" href="#">Скачать</a>
+              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p id="empty" class="empty" hidden>Ничего не найдено. Попробуйте другой запрос или сбросьте категорию.</p>
+  </main>
+
+  <footer class="footer wrap">
+    <h2>Связь со мной</h2>
+    <div class="contacts">
+      <a href="https://t.me/WMKrix" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#229ed9" /><path d="m5 11 14-5-3 13-5-4-3 2 1-5 7-4-9 5Z" fill="white" /></svg>
+        <span>Telegram: @WMKrix</span>
+      </a>
+      <a href="https://vk.ru/wmkrixs" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0077FF" /><path d="M12.95 16.5c-4.3 0-6.75-2.95-6.85-7.85h2.15c.07 3.6 1.65 5.12 2.9 5.44V8.65h2.03v3.1c1.24-.13 2.54-1.55 2.98-3.1h2.03c-.34 1.91-1.75 3.33-2.75 3.91 1 .47 2.61 1.71 3.22 3.94h-2.23c-.48-1.49-1.67-2.64-3.25-2.8v2.8h-.23Z" fill="white" /></svg>
+        <span>VK: Сообщество</span>
+      </a>
+      <a href="/cdn-cgi/l/email-protection#ddb6b4afb4b1b1e8e4edb6a8afbcbab4b3e8e4ed9dbab0bcb4b1f3beb2b0">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="#e64d4d" /><path d="m3 7 9 7 9-7" fill="none" stroke="white" stroke-width="2" /></svg>
+        <span>email: <span class="__cf_email__" data-cfemail="4e25273c2722227b777e253b3c2f2927207b777e0e29232f2722602d2123">[email&#160;protected]</span></span>
+      </a>
+    </div>
+    <p class="copyright">© <span id="year"></span> wmkrix app</p>
+  </footer>
+
+  <div class="photo-modal" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <section class="photo-modal__panel">
+      <div class="photo-modal__header">
+        <div>
+          <span class="eyebrow">ГАЛЕРЕЯ ПРИЛОЖЕНИЯ</span>
+          <h2 id="modalTitle">Дополнительные фотографии</h2>
+        </div>
+        <button class="modal-close" id="closePhotoModal" type="button" aria-label="Закрыть окно">×</button>
+      </div>
+
+      <div class="upload-area" id="uploadArea">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3" />
+        </svg>
+        <strong>Перетащите фотографии сюда</strong>
+        <span>или выберите изображения на компьютере</span>
+        <label class="upload-button" for="photoUpload">Добавить фотографии</label>
+        <input id="photoUpload" class="visually-hidden" type="file" accept="image/*" multiple>
+      </div>
+
+      <p class="modal-note">Добавленные изображения появятся в галерее выбранного приложения. Сейчас они хранятся только в открытой вкладке браузера и исчезнут после перезагрузки страницы.</p>
+      <div class="photo-gallery" id="photoGallery"></div>
+      <p class="gallery-empty" id="galleryEmpty">Пока нет дополнительных фотографий. Добавьте изображения кнопкой выше.</p>
+    </section>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script>
+    // Переключение темы — исходные цвета и поведение сохранены.
+    const root = document.documentElement;
+    const theme = document.getElementById('theme');
+    const themeText = document.getElementById('themeText');
+
+    function updateTheme() {
+      const light = root.dataset.theme === 'light';
+      themeText.textContent = light ? 'Тёмная тема' : 'Светлая тема';
+      theme.setAttribute('aria-label', light ? 'Включить тёмную тему' : 'Включить светлую тему');
+      theme.setAttribute('aria-pressed', String(light));
+    }
+
+    theme.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      try {
+        localStorage.setItem('wmkrix-theme', root.dataset.theme);
+      } catch (_) {}
+      updateTheme();
+    });
+    updateTheme();
+
+    // Поиск и фильтрация по категориям.
+    const search = document.getElementById('search');
+    const apps = [...document.querySelectorAll('.app')];
+    const categoryButtons = [...document.querySelectorAll('.category-button')];
+    const clearCategory = document.getElementById('clearCategory');
+    const count = document.getElementById('count');
+    const empty = document.getElementById('empty');
+    let activeCategory = '';
+
+    function updateCategoryButtons() {
+      categoryButtons.forEach(button => {
+        const active = button.dataset.category === activeCategory;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      clearCategory.hidden = !activeCategory;
+    }
+
+    function filterApps() {
+      const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let visibleCount = 0;
+
+      apps.forEach(app => {
+        const text = (app.textContent + ' ' + (app.dataset.tags || '')).toLowerCase();
+        const matchesText = words.every(word => text.includes(word));
+        const matchesCategory = !activeCategory || app.dataset.category === activeCategory;
+        app.hidden = !(matchesText && matchesCategory);
+        if (!app.hidden) visibleCount++;
+      });
+
+      count.textContent = 'Показано: ' + visibleCount + ' из ' + apps.length;
+      empty.hidden = visibleCount !== 0;
+    }
+
+    search.addEventListener('input', filterApps);
+    categoryButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        activeCategory = activeCategory === button.dataset.category ? '' : button.dataset.category;
+        updateCategoryButtons();
+        filterApps();
+      });
+    });
+    clearCategory.addEventListener('click', () => {
+      activeCategory = '';
+      updateCategoryButtons();
+      filterApps();
+    });
+    updateCategoryButtons();
+    filterApps();
+
+    // Демонстрационные карточки не ведут на несуществующие загрузки.
+    document.querySelectorAll('.demo-download').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        alert('Это демонстрационная карточка. Добавьте настоящую ссылку на загрузку в HTML.');
+      });
+    });
+
+    // Всплывающая галерея: фотографии добавляются отдельно для каждой карточки.
+    const photoModal = document.getElementById('photoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const closePhotoModal = document.getElementById('closePhotoModal');
+    const photoUpload = document.getElementById('photoUpload');
+    const uploadArea = document.getElementById('uploadArea');
+    const photoGallery = document.getElementById('photoGallery');
+    const galleryEmpty = document.getElementById('galleryEmpty');
+    const photoStore = new Map();
+    let activeAppId = '';
+
+    function renderPhotos() {
+      const photos = photoStore.get(activeAppId) || [];
+      photoGallery.replaceChildren();
+      galleryEmpty.hidden = photos.length > 0;
+
+      photos.forEach((photo, index) => {
+        const figure = document.createElement('figure');
+        figure.className = 'photo-card';
+
+        const image = document.createElement('img');
+        image.src = photo.url;
+        image.alt = photo.name || 'Дополнительная фотография';
+        image.loading = 'lazy';
+
+        const remove = document.createElement('button');
+        remove.className = 'photo-remove';
+        remove.type = 'button';
+        remove.textContent = '×';
+        remove.setAttribute('aria-label', 'Удалить фотографию');
+        remove.addEventListener('click', () => {
+          const currentPhotos = photoStore.get(activeAppId) || [];
+          const removed = currentPhotos.splice(index, 1)[0];
+          if (removed) URL.revokeObjectURL(removed.url);
+          renderPhotos();
+        });
+
+        const caption = document.createElement('figcaption');
+        caption.textContent = photo.name;
+        figure.append(image, remove, caption);
+        photoGallery.append(figure);
+      });
+    }
+
+    function addPhotos(fileList) {
+      if (!activeAppId) return;
+      const imageFiles = [...fileList].filter(file => file.type.startsWith('image/'));
+      if (!imageFiles.length) {
+        alert('Пожалуйста, выберите файлы изображений.');
+        return;
+      }
+      const photos = photoStore.get(activeAppId) || [];
+      imageFiles.forEach(file => photos.push({ url: URL.createObjectURL(file), name: file.name }));
+      photoStore.set(activeAppId, photos);
+      renderPhotos();
+      photoUpload.value = '';
+    }
+
+    function openPhotoModal(app) {
+      activeAppId = app.dataset.appId;
+      const appName = app.querySelector('.app-title').textContent.trim();
+      modalTitle.textContent = 'Дополнительные фотографии — ' + appName;
+      photoUpload.value = '';
+      renderPhotos();
+      photoModal.hidden = false;
+      document.body.classList.add('modal-open');
+      closePhotoModal.focus();
+    }
+
+    function hidePhotoModal() {
+      photoModal.hidden = true;
+      document.body.classList.remove('modal-open');
+      activeAppId = '';
+    }
+
+    document.querySelectorAll('.gallery-trigger').forEach(button => {
+      button.addEventListener('click', () => openPhotoModal(button.closest('.app')));
+    });
+    closePhotoModal.addEventListener('click', hidePhotoModal);
+    photoModal.addEventListener('click', event => {
+      if (event.target === photoModal) hidePhotoModal();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !photoModal.hidden) hidePhotoModal();
+    });
+    photoUpload.addEventListener('change', () => addPhotos(photoUpload.files));
+
+    uploadArea.addEventListener('dragover', event => {
+      event.preventDefault();
+      uploadArea.classList.add('is-dragging');
+    });
+    uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('is-dragging'));
+    uploadArea.addEventListener('drop', event => {
+      event.preventDefault();
+      uploadArea.classList.remove('is-dragging');
+      addPhotos(event.dataTransfer.files);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"850354c52aa4489fbe2aab7efa2c1124","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
