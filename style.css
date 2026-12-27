@@ -392,6 +392,7 @@ button {
 /* КНОПКИ ЗАГРУЗКИ */
 
 .download,
+.wmkzip,
 .backup {
 
   width: 100%;
@@ -422,6 +423,17 @@ button {
 }
 
 .download:hover {
+  background: var(--button-hover);
+}
+
+.wmkzip {
+
+  background: var(--button);
+  color: #fff;
+
+}
+
+.wmkzip:hover {
   background: var(--button-hover);
 }
 
@@ -716,6 +728,7 @@ button {
   .description,
   .version,
   .download,
+  .wmkzip,
   .backup {
     font-size: 11px;
   }
