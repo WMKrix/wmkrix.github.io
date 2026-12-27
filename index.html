@@ -1005,8 +1005,8 @@
             </div>
           </blockquote>
           <p class="version">Версия: <strong>2021x64 2026.11</strong></p>
-          <a class="download" href="#">Скачать NO!</a>
-          <a class="backup" href="https://disk.yandex.ru/d/GeQsWb8tNclcRg">Резервная загрузка NO</a>
+          <button type="button" class="wmkzip" data-zzips="https://github.com/WMKrix/wmkrix.github.io/releases/download/Progs/MicrosoftOffice.z01, https://github.com/WMKrix/wmkrix.github.io/releases/download/Progs/MicrosoftOffice.z02, https://github.com/WMKrix/wmkrix.github.io/releases/download/Progs/MicrosoftOffice.z03, https://github.com/WMKrix/wmkrix.github.io/releases/download/Progs/MicrosoftOffice.z04, https://github.com/WMKrix/wmkrix.github.io/releases/download/Progs/MicrosoftOffice.z05, https://github.com/WMKrix/wmkrix.github.io/releases/download/Progs/MicrosoftOffice.zip">Скачать</button>
+          <a class="backup" href="https://disk.yandex.ru/d/GeQsWb8tNclcRg">Резервная загрузка</a>
         </article>
 
         <article class="app" data-tags="windows виндовс windhawk customization tweaker mods taskbar кастомизация твикер моды интерфейс панель виндхавк таксбар панель">
@@ -1342,14 +1342,6 @@
           <path d="M12.95 16.5c-4.3 0-6.75-2.95-6.85-7.85h2.15c.07 3.6 1.65 5.12 2.9 5.44V8.65h2.03v3.1c1.24-.13 2.54-1.55 2.98-3.1h2.03c-.34 1.91-1.75 3.33-2.75 3.91 1 .47 2.61 1.71 3.22 3.94h-2.23c-.48-1.49-1.67-2.64-3.25-2.8v2.8h-.23Z" fill="white"/>
         </svg>
         <span>VK: Сообщество</span>
-      </a>
-
-      <a href="/cdn-cgi/l/email-protection#bad1d3c8d3d6d68f838ad1cfc8dbddd3d48f838afaddd7dbd3d694d9d5d7" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: inherit;">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-         <rect x="2" y="4" width="20" height="16" rx="3" fill="#e64d4d"/>
-         <path d="m3 7 9 7 9-7" fill="none" stroke="white" stroke-width="2"/>
-        </svg>
-        <span>Email: <span class="__cf_email__" data-cfemail="076c6e756e6b6b323e376c727566606e69323e3747606a666e6b2964686a">[email&#160;protected]</span></span>
       </a>
  </div>
 
@@ -1692,5 +1684,9 @@
   <!-- Сначала убираем href, затем подключаем избранное. JSZip загружается по запросу. -->
   <script src="link-protection.js"></script>
   <script src="favorites.js"></script>
+        <!-------------------------------------------- СКАЧАТЬ ZIP 
+        (<button type="button" class="wmkzip" data-zzips="https://github.com, https://github.com"> Скачать (2 части) </button>)-------------------------------------------->  
+<script>document.querySelectorAll('[data-zzips]').forEach(b=>b.addEventListener('click',async function(){if(this.disabled)return;const u=this.getAttribute('data-zzips').split(',').map(s=>s.trim()).filter(Boolean),t=this.textContent;this.disabled=!0;for(let i=0;i<u.length;i++){this.textContent=`Запуск ${i+1}/${u.length}...`;const f=document.createElement('iframe');f.style.display='none',f.src=u[i],document.body.appendChild(f),await new Promise(r=>setTimeout(r,1500)),setTimeout(()=>f.remove(),1e4)}this.textContent='Запущено!',setTimeout(()=>{this.textContent=t,this.disabled=!1},2e3)}));</script>
+
 </body>
 </html>
