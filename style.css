@@ -427,14 +427,18 @@ button {
 }
 
 .wmkzip {
-
+  border: none;
   background: var(--button);
   color: #fff;
-
 }
 
 .wmkzip:hover {
   background: var(--button-hover);
+}
+
+.wmkzip:disabled {
+  opacity: .75;
+  cursor: wait;
 }
 
 .backup {
