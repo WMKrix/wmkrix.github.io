@@ -391,8 +391,11 @@ button {
 
 /* КНОПКИ ЗАГРУЗКИ */
 
+/* КНОПКИ ЗАГРУЗКИ */
+
 .download,
-.backup {
+.backup,
+.wmkzip {
 
   width: 100%;
 
@@ -414,15 +417,23 @@ button {
 
 }
 
-.download {
+.download,
+.wmkzip {
 
+  border: none;
   background: var(--button);
   color: #fff;
 
 }
 
-.download:hover {
+.download:hover,
+.wmkzip:hover {
   background: var(--button-hover);
+}
+
+.wmkzip:disabled {
+  opacity: .75;
+  cursor: wait;
 }
 
 .backup {
@@ -436,14 +447,6 @@ button {
 
 .backup:hover {
   border-color: var(--accent);
-}
-
-.empty {
-
-  padding: 24px;
-  text-align: center;
-  color: var(--muted);
-
 }
 
 /* КАРТОЧКИ НОВИНОК НАД КОНТАКТАМИ */
@@ -716,7 +719,8 @@ button {
   .description,
   .version,
   .download,
-  .backup {
+  .backup
+  .wmkzip {
     font-size: 11px;
   }
 
