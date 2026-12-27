@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-accent="red">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="wmkrix MODS — каталог модов и приложений.">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <title>wmkrix civ 6 mods</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Применяем сохранённые настройки до загрузки стилей, чтобы не было мигания темы.
+    try {
+      const savedTheme = localStorage.getItem('wmkrix-theme');
+      const savedAccent = localStorage.getItem('wmkrix-accent');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+      if (['red', 'indigo', 'green', 'blue'].includes(savedAccent)) {
+        document.documentElement.dataset.accent = savedAccent;
+      }
+    } catch (_) {}
+  </script>
+</head>
+<body>
+  <header class="header wrap">
+    <div class="header-controls">
+      <button class="theme" id="theme" type="button" aria-label="Переключить тему" aria-pressed="false">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" />
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M20.5 15.5A9 9 0 0 1 8.5 3.5 9 9 0 1 0 20.5 15.5Z" />
+        </svg>
+        <span id="themeText">Светлая тема</span>
+      </button>
+
+      <div class="accent-picker" id="accentPicker">
+        <button class="theme" id="accentToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="accentMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.8 3.2 20.8 11.2a2 2 0 0 1-2.8 2.8l-8-8a2 2 0 0 1 2.8-2.8Z" />
+            <path d="m8.6 7.4-5.2 5.2a2 2 0 0 0-.5 2l1.2 4.1a2 2 0 0 0 2 1.4l4.2-.3a2 2 0 0 0 1.5-.9l2.3-3.4" />
+            <path d="m4.8 19.1 3.1-3.1" />
+          </svg>
+          <span>Оформление</span>
+        </button>
+        <div class="accent-menu" id="accentMenu" role="group" aria-label="Основной акцентный цвет" hidden>
+          <button class="accent-swatch" type="button" data-accent="red" aria-label="Красный" title="Красный" aria-pressed="true"></button>
+          <button class="accent-swatch" type="button" data-accent="indigo" aria-label="Индиго" title="Индиго" aria-pressed="false"></button>
+          <button class="accent-swatch" type="button" data-accent="green" aria-label="Тёмно-зелёный" title="Тёмно-зелёный" aria-pressed="false"></button>
+          <button class="accent-swatch" type="button" data-accent="blue" aria-label="Тёмно-синий" title="Тёмно-синий" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+    <span class="header-note">CIV 6 / WINDOWS</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">КАТАЛОГ МОДОВ<br>Sid Meier’s Civilization VI</span>
+      <h1>wmkrix MODS</h1>
+      <p>Все моды в одном месте.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Поиск модов">
+      <label for="search">Поиск по названию или тегу</label>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 5 5" />
+        </svg>
+        <input id="search" type="search" placeholder="Например: одежда, действия, предметы" autocomplete="off">
+      </div>
+      <p id="count" class="count" aria-live="polite"></p>
+    </section>
+
+    <section class="categories" aria-labelledby="categories-title">
+      <div class="section-heading">
+        <h2 id="categories-title">Категории</h2>
+        <button class="category-reset" id="clearCategory" type="button" hidden>Сбросить фильтр</button>
+      </div>
+      <div class="category-grid">
+        <button class="category-button" type="button" data-category="ai" aria-pressed="false">ИИ</button>
+        <button class="category-button" type="button" data-category="resurs" aria-pressed="false">Ресурсы</button>
+        <button class="category-button" type="button" data-category="mods" aria-pressed="false">Моды</button>
+        <button class="category-button" type="button" data-category="maps" aria-pressed="false">Карты</button>
+      </div>
+      <p class="category-hint">Выберите категорию, чтобы отфильтровать карточки. Повторное нажатие покажет все приложения.</p>
+    </section>
+    <p class="demo-note">Сайт в ходе заполнения. Добавлены демонстрационные карточки для проверки каталога.</p>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title"><span class="os-dot windows-dot"></span>Каталог модификаций</h2>
+      <div class="app-grid" id="appGrid">
+
+        <article class="app" data-app-id="parket-checkerboard" data-category="maps" data-tags="maps карты" data-gallery='[]'>
+          <div class="app-cover cover-parket-checkerboard">
+            <img class="app-image" src="/image/parket.webp" alt="Изображение wmkrix maps" loading="lazy" onerror="this.style.display='none'" role="button" tabindex="0" aria-label="Открыть галерею: Карта by WMKrix">
+            <div class="app-title">
+              <h3 class="app-title__text">Карта by WMKrix</h3>
+              <button class="title-dismiss" type="button" aria-label="Скрыть название на изображении">×</button>
+            </div>
+          </div>
+          <div class="app-info">
+            <div class="app-meta"><span class="os">Civ6</span><span class="demo-label real-label">Maps | Карты</span></div>
+            <p class="description">Карты с логичным расположением ресурсов и чудес света. Поддержка поздей стадии игры (без ограничения ходов).</p>
+            <p class="version">Версии: <strong>0.1</strong></p>
+            <div class="app-actions">
+              <a class="download demo-download" href="#">Скачать | СКОРО</a>
+              <button class="gallery-trigger" type="button">Дополнительные фото</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <p id="empty" class="empty" hidden>Ничего не найдено. Попробуйте другой запрос или сбросьте категорию.</p>
+  </main>
+
+  <footer class="footer wrap">
+    <h2>Связь со мной</h2>
+    <div class="contacts">
+      <a href="https://t.me/WMKrix" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#229ed9" /><path d="m5 11 14-5-3 13-5-4-3 2 1-5 7-4-9 5Z" fill="white" /></svg>
+        <span>Telegram: @WMKrix</span>
+      </a>
+      <a href="https://vk.ru/wmkrixs" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0077FF" /><path d="M12.95 16.5c-4.3 0-6.75-2.95-6.85-7.85h2.15c.07 3.6 1.65 5.12 2.9 5.44V8.65h2.03v3.1c1.24-.13 2.54-1.55 2.98-3.1h2.03c-.34 1.91-1.75 3.33-2.75 3.91 1 .47 2.61 1.71 3.22 3.94h-2.23c-.48-1.49-1.67-2.64-3.25-2.8v2.8h-.23Z" fill="white" /></svg>
+        <span>VK: Сообщество</span>
+      </a>
+      <a href="/cdn-cgi/l/email-protection#ddb6b4afb4b1b1e8e4edb6a8afbcbab4b3e8e4ed9dbab0bcb4b1f3beb2b0">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="#e64d4d" /><path d="m3 7 9 7 9-7" fill="none" stroke="white" stroke-width="2" /></svg>
+        <span>email: <span class="__cf_email__" data-cfemail="4e25273c2722227b777e253b3c2f2927207b777e0e29232f2722602d2123">[email&#160;protected]</span></span>
+      </a>
+    </div>
+    <p class="copyright">© <span id="year"></span> wmkrix app</p>
+  </footer>
+
+  <!-- Полноэкранная галерея. Дополнительные загруженные файлы доступны до перезагрузки вкладки. -->
+  <div class="photo-modal" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="photoCounter" hidden>
+    <div class="gallery-shell">
+      <header class="gallery-topbar">
+        <div class="gallery-heading">
+          <div class="gallery-heading__text">
+            <span class="eyebrow">ГАЛЕРЕЯ МОДА</span>
+            <h2 id="modalTitle">Название мода</h2>
+          </div>
+          <span class="photo-counter" id="photoCounter" aria-live="polite">1 / 1</span>
+        </div>
+        <div class="gallery-toolbar">
+          <label class="upload-button" for="photoUpload">Добавить фото</label>
+          <input id="photoUpload" class="visually-hidden" type="file" accept="image/*" multiple>
+          <button class="modal-close" id="closePhotoModal" type="button" aria-label="Закрыть галерею">×</button>
+        </div>
+      </header>
+
+      <main class="gallery-stage" id="galleryStage">
+        <img class="gallery-image" id="galleryImage" src="" alt="">
+        <p class="gallery-placeholder" id="galleryPlaceholder" hidden>Для этого мода пока не добавлены изображения.</p>
+        <button class="gallery-arrow gallery-arrow--prev" id="galleryPrev" type="button" aria-label="Предыдущее фото">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <button class="gallery-arrow gallery-arrow--next" id="galleryNext" type="button" aria-label="Следующее фото">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+
+        <section class="gallery-end" id="galleryEnd" role="group" aria-labelledby="galleryEndTitle" hidden>
+          <div class="gallery-end__card">
+            <h3 id="galleryEndTitle">Изображения закончились</h3>
+            <p>Вы просмотрели все фотографии этого мода.</p>
+            <div class="gallery-end__actions">
+              <button class="gallery-action gallery-action--secondary" id="restartGallery" type="button">Посмотреть с начала</button>
+              <button class="gallery-action" id="nextApp" type="button">Посмотреть следующее приложение</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="gallery-bottom">
+        <div class="upload-area" id="uploadArea">
+          <strong>Перетащите фотографии сюда</strong>
+          <span>или нажмите «Добавить фото» выше</span>
+        </div>
+        <div class="photo-gallery" id="photoGallery" aria-label="Миниатюры фотографий"></div>
+        <p class="gallery-empty" id="galleryEmpty">У этого мода пока только одна фотография. Можно добавить ещё.</p>
+      </div>
+    </div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script src="site.js" defer></script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"850354c52aa4489fbe2aab7efa2c1124","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
