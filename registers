@@ -1,0 +1,58 @@
+<div id="auth-box">
+  <input type="email" id="email" placeholder="Введите ваш Gmail или email" required>
+  <button onclick="sendLink()">Войти через почту</button>
+  <p id="status-msg"></p>
+</div>
+
+<div id="cabinet" style="display:none;">
+  <h3>Личный кабинет</h3>
+  <p>Вы вошли как: <span id="user-email"></span></p>
+  <button onclick="logout()">Выйти</button>
+</div>
+
+<script src="https://jsdelivr.net"></script>
+<script>
+  const supabaseUrl = 'https://ixjkwxunagjnspszchkn.supabase.co';
+  const supabaseKey = 'sb_publishable_yRx2QHxwg-AsTPxXcGm40A_dGM5c602';
+  const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+  // Отправка ссылки на почту
+  async function sendLink() {
+    const email = document.getElementById('email').value;
+    const msg = document.getElementById('status-msg');
+    msg.innerText = 'Отправка...';
+
+    const { error } = await _supabase.auth.signInWithOtp({
+      email: email,
+      options: {
+        emailRedirectTo: window.location.href // Вернет пользователя на эту же страницу
+      }
+    });
+    
+    if (error) {
+      msg.innerText = 'Ошибка: ' + error.message;
+    } else {
+      msg.innerText = 'Ссылка для входа отправлена! Проверьте почту (и папку Спам).';
+    }
+  }
+
+  // Показ личного кабинета
+  function showCabinet(user) {
+    document.getElementById('auth-box').style.display = 'none';
+    document.getElementById('cabinet').style.display = 'block';
+    document.getElementById('user-email').innerText = user.email;
+  }
+
+  // Выход
+  async function logout() {
+    await _supabase.auth.signOut();
+    location.reload();
+  }
+
+  // Автоматическая проверка входа при возврате из письма
+  _supabase.auth.onAuthStateChange((event, session) => {
+    if (session) {
+      showCabinet(session.user);
+    }
+  });
+</script>
