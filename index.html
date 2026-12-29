@@ -1817,6 +1817,88 @@
   })();
 </script>
 
+<!-- Автокопирование пароля WMKrix -->
+<style>
+  .copy-pass-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 0, 8, 0.12);
+    color: var(--accent, #ff0008);
+    border: 1px solid rgba(255, 0, 8, 0.3);
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9em;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s ease, transform 0.1s ease, color 0.2s ease;
+  }
+
+  .copy-pass-btn:hover {
+    background: rgba(255, 0, 8, 0.22);
+  }
+
+  .copy-pass-btn:active {
+    transform: scale(0.95);
+  }
+
+  .copy-pass-btn.copied {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+    border-color: rgba(34, 197, 94, 0.4);
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Ищем все элементы на странице, где написан пароль
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    const nodesToReplace = [];
+
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue.includes('Пароль от архива: WMKrix')) {
+        nodesToReplace.push(node);
+      }
+    }
+
+    nodesToReplace.forEach((textNode) => {
+      const parent = textNode.parentNode;
+      // Пропускаем скрипты и стили
+      if (parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') return;
+
+      const parts = textNode.nodeValue.split('Пароль от архива: WMKrix');
+      const fragment = document.createDocumentFragment();
+
+      fragment.appendChild(document.createTextNode(parts[0] + 'Пароль от архива: '));
+
+      const badge = document.createElement('span');
+      badge.className = 'copy-pass-btn';
+      badge.title = 'Нажмите, чтобы скопировать пароль';
+      badge.innerHTML = 'WMKrix 📋';
+
+      badge.addEventListener('click', () => {
+        navigator.clipboard.writeText('WMKrix').then(() => {
+          badge.classList.add('copied');
+          badge.innerHTML = 'Скопировано ✓';
+
+          setTimeout(() => {
+            badge.classList.remove('copied');
+            badge.innerHTML = 'WMKrix 📋';
+          }, 1800);
+        });
+      });
+
+      fragment.appendChild(badge);
+      if (parts[1]) {
+        fragment.appendChild(document.createTextNode(parts[1]));
+      }
+
+      parent.replaceChild(fragment, textNode);
+    });
+  });
+</script>
         
 </body>
 </html>
