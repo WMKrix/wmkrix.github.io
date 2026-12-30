@@ -102,6 +102,8 @@
     .services { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
     .service { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--card-soft); color: var(--muted); font-size: 11px; font-weight: 700; }
     .service-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 9px color-mix(in srgb, var(--accent) 55%, transparent); }
+    .wrap-option { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: var(--muted); font-size: 12px; cursor: pointer; }
+    .wrap-option input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
     .field-label { display: block; margin: 0 0 8px; color: var(--text); font-size: 13px; font-weight: 700; }
     .url-input, .url-output { display: block; width: 100%; min-height: 49px; padding: 13px 14px; border: 1px solid var(--border); border-radius: 12px; outline: none; background: var(--input-bg); color: var(--text); font: inherit; font-size: 14px; line-height: 1.4; transition: border-color .15s ease, box-shadow .15s ease; }
     .url-input:focus, .url-output:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
@@ -169,6 +171,7 @@
 
       <label class="field-label" id="inputLabel" for="sourceUrl"></label>
       <input class="url-input" id="sourceUrl" type="url" inputmode="url" autocomplete="url" spellcheck="false">
+      <label class="wrap-option"><input id="wrapAll" type="checkbox"> <span>Оборачивать все ссылки в resolve.html</span></label>
       <div class="button-row">
         <button class="btn btn-primary" id="generateBtn" type="button"></button>
         <button class="btn btn-secondary" id="clearBtn" type="button"></button>
@@ -200,12 +203,12 @@
       inputPlaceholder: "\u0412\u0441\u0442\u0430\u0432\u044c\u0442\u0435 \u0441\u0441\u044b\u043b\u043a\u0443 Google Drive, Yandex, Dropbox \u0438\u043b\u0438 Mail.ru...",
       generate: "\u0421\u0433\u0435\u043d\u0435\u0440\u0438\u0440\u043e\u0432\u0430\u0442\u044c",
       clear: "\u041e\u0447\u0438\u0441\u0442\u0438\u0442\u044c",
-      outputLabel: "\u041f\u0440\u044f\u043c\u0430\u044f \u0441\u0441\u044b\u043b\u043a\u0430",
+      outputLabel: "Ссылка для скачивания",
       outputPlaceholder: "\u0417\u0434\u0435\u0441\u044c \u043f\u043e\u044f\u0432\u0438\u0442\u0441\u044f \u0433\u043e\u0442\u043e\u0432\u0430\u044f \u0441\u0441\u044b\u043b\u043a\u0430",
       copy: "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c",
       open: "\u041e\u0442\u043a\u0440\u044b\u0442\u044c",
       resultTag: "DIRECT URL",
-      footnote: "Google Drive: \u0444\u0430\u0439\u043b \u0434\u043e\u043b\u0436\u0435\u043d \u0431\u044b\u0442\u044c \u043e\u0442\u043a\u0440\u044b\u0442 \u0434\u043b\u044f \u0432\u0441\u0435\u0445, \u0443 \u043a\u043e\u0433\u043e \u0435\u0441\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0430. \u0421\u0441\u044b\u043b\u043a\u0438 \u042f\u043d\u0434\u0435\u043a\u0441 \u0414\u0438\u0441\u043a\u0430 \u0438 Mail.ru \u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0435. \u0414\u043b\u044f Mail.ru \u043d\u0443\u0436\u0435\u043d PHP-\u0444\u0430\u0439\u043b resolve.php \u0440\u044f\u0434\u043e\u043c \u0441 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435\u0439.",
+      footnote: "Google Drive: файл должен быть открыт для всех, у кого есть ссылка. Яндекс Диск и Mail.ru используют постоянный адрес резолвера, который запрашивает свежую ссылку при открытии. Если Mail.ru блокирует запрос, откроется исходная публичная страница. PHP не требуется.",
       footer: "wmkrix app \u00b7 Direct links",
       themeLight: "\u0421\u0432\u0435\u0442\u043b\u0430\u044f \u0442\u0435\u043c\u0430",
       themeDark: "\u0422\u0451\u043c\u043d\u0430\u044f \u0442\u0435\u043c\u0430",
@@ -216,14 +219,13 @@
       ready: "\u0413\u043e\u0442\u043e\u0432\u043e. \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435, \u0447\u0442\u043e \u0444\u0430\u0439\u043b \u043e\u0442\u043a\u0440\u044b\u0442 \u043f\u043e \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u043e\u0439 \u0441\u0441\u044b\u043b\u043a\u0435.",
       copied: "\u0421\u0441\u044b\u043b\u043a\u0430 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u0430.",
       copyFail: "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c. \u0412\u044b\u0434\u0435\u043b\u0438\u0442\u0435 \u0441\u0441\u044b\u043b\u043a\u0443 \u0432 \u043f\u043e\u043b\u0435 \u0438 \u0441\u043a\u043e\u043f\u0438\u0440\u0443\u0439\u0442\u0435 \u0432\u0440\u0443\u0447\u043d\u0443\u044e.",
-      badUrl: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u0443\u044e HTTP-\u0441\u0441\u044b\u043b\u043a\u0443.",
+      badUrl: "Введите корректную HTTP(S)-ссылку без логина, пароля и нестандартного порта.",
       unsupported: "\u042d\u0442\u043e\u0442 \u0441\u0435\u0440\u0432\u0438\u0441 \u043f\u043e\u043a\u0430 \u043d\u0435 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044f. \u041f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044e\u0442\u0441\u044f Google Drive, Yandex Disk, Dropbox \u0438 Mail.ru Cloud.",
       googleFolder: "\u0421\u0441\u044b\u043b\u043a\u0438 \u043d\u0430 \u043f\u0430\u043f\u043a\u0438 Google Drive \u043d\u0435 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044e\u0442\u0441\u044f. \u041d\u0443\u0436\u043d\u0430 \u0441\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0444\u0430\u0439\u043b.",
       googlePublic: "Google Drive: \u0443\u0431\u0435\u0434\u0438\u0442\u0435\u0441\u044c, \u0447\u0442\u043e \u0434\u043e\u0441\u0442\u0443\u043f \u043a \u0444\u0430\u0439\u043b\u0443 \u043e\u0442\u043a\u0440\u044b\u0442 \u0432\u0441\u0435\u043c \u043f\u043e \u0441\u0441\u044b\u043b\u043a\u0435.",
-      mailruBackend: "Mail.ru: \u0434\u043b\u044f \u0433\u0435\u043d\u0435\u0440\u0430\u0446\u0438\u0438 \u043d\u0443\u0436\u0435\u043d resolve.php. \u0417\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u0435 index.html \u0438 resolve.php \u0432 \u043e\u0434\u043d\u0443 \u043f\u0430\u043f\u043a\u0443 PHP-\u0445\u043e\u0441\u0442\u0438\u043d\u0433\u0430.",
-      mailruTemporary: "Mail.ru \u0432\u044b\u0434\u0430\u0451\u0442 \u0432\u0440\u0435\u043c\u0435\u043d\u043d\u0443\u044e \u0441\u0441\u044b\u043b\u043a\u0443. \u041e\u043d\u0430 \u043c\u043e\u0436\u0435\u0442 \u0438\u0441\u0442\u0435\u0447\u044c \u0447\u0435\u0440\u0435\u0437 \u043d\u0435\u043a\u043e\u0442\u043e\u0440\u043e\u0435 \u0432\u0440\u0435\u043c\u044f.",
-      yandexFail: "\u042f\u043d\u0434\u0435\u043a\u0441 \u0414\u0438\u0441\u043a \u043d\u0435 \u0432\u0435\u0440\u043d\u0443\u043b \u0441\u0441\u044b\u043b\u043a\u0443. \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u044b\u0439 \u0434\u043e\u0441\u0442\u0443\u043f \u0438\u043b\u0438 \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0447\u0435\u0440\u0435\u0437 PHP-\u043e\u0431\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a.",
-      failed: "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u043f\u0440\u044f\u043c\u0443\u044e \u0441\u0441\u044b\u043b\u043a\u0443. \u0412\u043e\u0437\u043c\u043e\u0436\u043d\u043e, \u0444\u0430\u0439\u043b \u043d\u0435 \u043e\u0442\u043a\u0440\u044b\u0442 \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u043e.",
+      mailruBackend: "Mail.ru: нужна публичная ссылка вида https://cloud.mail.ru/public/ID/KEY.",
+      mailruTemporary: "Ссылка ведёт через резолвер. Если прямое скачивание недоступно, откроется публичная страница Mail.ru.",
+      failed: "Не удалось сформировать ссылку. Проверьте исходный адрес.",
       provider: "\u0421\u0435\u0440\u0432\u0438\u0441: "
     };
 
@@ -235,6 +237,8 @@
     const openBtn = $('openBtn');
     const statusBox = $('status');
     const resultAnchor = $('resultAnchor');
+    const wrapAll = $('wrapAll');
+    const RESOLVER_URL = 'https://wmkrix.github.io/resolve.html';
     let currentResult = '';
     let currentProvider = '';
 
@@ -279,6 +283,7 @@
       currentResult = '';
       currentProvider = '';
       resultInput.value = '';
+      $('resultTag').textContent = text.resultTag;
       copyBtn.disabled = true;
       openBtn.disabled = true;
       resultAnchor.removeAttribute('href');
@@ -292,7 +297,8 @@
       if (!/^https?:\/\//i.test(value)) value = 'https://' + value;
       let url;
       try { url = new URL(value); } catch (_) { throw new Error('bad_url'); }
-      if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) throw new Error('bad_url');
+      if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.port) throw new Error('bad_url');
+      url.protocol = 'https:';
       return url;
     }
     function hostIs(host, domain) { return host === domain || host.endsWith('.' + domain); }
@@ -315,7 +321,7 @@
         if (fileMatch) id = fileMatch[1];
       }
       if (!id) id = source.searchParams.get('id') || source.searchParams.get('fileId') || '';
-      if (!id && /\/folders\//.test(path)) throw new Error('google_folder');
+      if (/\/folders(?:\/|$)/.test(path)) throw new Error('google_folder');
       if (!id || !/^[A-Za-z0-9_-]+$/.test(id)) throw new Error('google_id');
 
       let direct;
@@ -328,8 +334,9 @@
         else direct.searchParams.set('format', format);
       } else {
         direct = new URL('https://drive.google.com/uc');
-        direct.searchParams.set('export', 'download');
         direct.searchParams.set('id', id);
+        direct.searchParams.set('export', 'download');
+        direct.searchParams.set('confirm', 't');
       }
       const resourceKey = source.searchParams.get('resourcekey') || source.searchParams.get('resourceKey');
       if (resourceKey) direct.searchParams.set('resourcekey', resourceKey);
@@ -344,42 +351,21 @@
       return result.href;
     }
 
-    async function callResolver(sourceUrl) {
-      const endpoint = new URL('./resolve.php', window.location.href);
-      const response = await fetch(endpoint.href, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ url: sourceUrl }),
-        cache: 'no-store'
-      });
-      let data;
-      try { data = await response.json(); } catch (_) { throw new Error('resolver_missing'); }
-      if (!response.ok || !data || !data.url) throw new Error(data && data.error ? data.error : 'resolver_failed');
-      return data;
+    function resolverUrl(source) {
+      return RESOLVER_URL + '?url=' + encodeURIComponent(source.href);
     }
 
-    async function yandexDirectUrl(source) {
-      const api = new URL('https://cloud-api.yandex.net/v1/disk/public/resources/download');
-      api.searchParams.set('public_key', source.href);
-      try {
-        const response = await fetch(api.href, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
-        const data = await response.json();
-        if (!response.ok || !data.href) throw new Error('yandex_api');
-        return { url: data.href, temporary: true };
-      } catch (_) {
-        try { return await callResolver(source.href); }
-        catch (__) { throw new Error('yandex_api'); }
-      }
-    }
-
-    async function resolve(source) {
+    function resolve(source) {
       const provider = detectProvider(source);
       if (!provider) throw new Error('unsupported');
-      if (provider === 'google') return { provider, url: googleDirectUrl(source), temporary: false };
-      if (provider === 'dropbox') return { provider, url: dropboxDirectUrl(source), temporary: false };
-      if (provider === 'yandex') return { provider, ...(await yandexDirectUrl(source)) };
-      if (provider === 'mailru') return { provider, ...(await callResolver(source.href)) };
-      throw new Error('unsupported');
+      let direct;
+      if (provider === 'google') direct = googleDirectUrl(source);
+      if (provider === 'dropbox') direct = dropboxDirectUrl(source);
+      if (provider === 'mailru' && !/^\/public\/[^/]+\/[^/]+(?:\/|$)/.test(source.pathname)) {
+        throw new Error('mailru_public_file_required');
+      }
+      const wrapped = wrapAll.checked || provider === 'yandex' || provider === 'mailru';
+      return { provider, url: wrapped ? resolverUrl(source) : direct, wrapped };
     }
 
     function providerName(provider) {
@@ -395,11 +381,12 @@
       setStatus(text.processing, 'info');
       try {
         const source = parseHttpUrl(raw);
-        const result = await resolve(source);
+        const result = resolve(source);
         if (!result.url || !/^https:\/\//i.test(result.url)) throw new Error('invalid_result');
         currentResult = result.url;
         currentProvider = result.provider;
         resultInput.value = currentResult;
+        $('resultTag').textContent = result.wrapped ? 'RESOLVER URL' : 'DIRECT URL';
         copyBtn.disabled = false;
         openBtn.disabled = false;
         resultAnchor.href = currentResult;
@@ -407,6 +394,7 @@
         resultAnchor.classList.add('visible');
         let message = text.provider + providerName(currentProvider) + '. ' + text.ready;
         if (currentProvider === 'google') message += ' ' + text.googlePublic;
+        if (result.wrapped && currentProvider !== 'mailru') message += ' Ссылка через резолвер; актуальный адрес определяется при открытии.';
         if (currentProvider === 'mailru') message += ' ' + text.mailruTemporary;
         setStatus(message, 'success');
       } catch (error) {
@@ -414,8 +402,7 @@
         else if (error.message === 'bad_url') setStatus(text.badUrl, 'error');
         else if (error.message === 'unsupported') setStatus(text.unsupported, 'error');
         else if (error.message === 'google_folder') setStatus(text.googleFolder, 'error');
-        else if (['resolver_missing', 'resolver_failed', 'mailru_not_resolved', 'curl_required', 'mailru_page_unavailable', 'mailru_public_file_required'].includes(error.message)) setStatus(text.mailruBackend, 'error');
-        else if (error.message === 'yandex_api') setStatus(text.yandexFail, 'error');
+        else if (error.message === 'mailru_public_file_required') setStatus(text.mailruBackend, 'error');
         else setStatus(text.failed, 'error');
       } finally {
         setBusy(false);
@@ -467,6 +454,7 @@
       makeSnow();
     });
     generateBtn.addEventListener('click', generate);
+    wrapAll.addEventListener('change', () => { if (currentResult) generate(); });
     $('clearBtn').addEventListener('click', () => {
       sourceInput.value = '';
       clearResult();
@@ -484,6 +472,8 @@
     applyText();
     makeSnow();
   </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"850354c52aa4489fbe2aab7efa2c1124","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
