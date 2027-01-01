@@ -1,0 +1,2 @@
+// Apply persisted settings before CSS paints the page.
+(() => {const el=document.documentElement;try{const t=localStorage.getItem('wmk-theme')||localStorage.getItem('wmkrix-theme');if(['light','dark'].includes(t))el.dataset.theme=t;const s=localStorage.getItem('wmk-scale');if(['100','115','130'].includes(s))el.dataset.scale=s;const w=localStorage.getItem('wmk-winter');if(['on','off'].includes(w))el.dataset.newYear=w;}catch{}})();

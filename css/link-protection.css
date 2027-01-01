@@ -1,0 +1,2 @@
+/* Protected anchors expose no href in the live DOM. Keyboard focus stays visible. */
+.wmkrix-protected-link{cursor:pointer;-webkit-user-drag:none;touch-action:manipulation}.wmkrix-protected-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.wmkrix-protected-link[aria-disabled=true]{cursor:not-allowed;opacity:.5}

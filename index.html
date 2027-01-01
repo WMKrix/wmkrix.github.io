@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-scale="100" data-new-year="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="WMKrix app — каталог приложений и игр для Android и Windows.">
+  <title>Каталог приложений и игр | wmkrix app</title>
+  <link rel="icon" href="image/placeholder.svg" type="image/svg+xml">
+  <script src="js/preferences.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/link-protection.css">
+  <script defer src="data/manifest.js"></script>
+  <script defer src="js/data-loader.js"></script>
+  <script defer src="js/link-protection.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/zip-favorites.js"></script>
+  <script defer src="js/cards.js"></script>
+  <script defer src="js/search.js"></script>
+  <script defer src="js/home.js"></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main" data-wmkrix-link-ignore>К содержимому</a>
+<header class="wrap topbar">
+  <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <span class="top-note">ANDROID / WINDOWS</span>
+  <div class="top-actions">
+    <button class="icon-btn" id="theme" aria-label="Сменить тему" title="Сменить тему">☀️</button>
+    <button class="icon-btn scale-btn" id="scale" aria-label="Размер текста" title="Размер текста">A<span>100</span></button>
+    <button class="icon-btn" id="winter" aria-label="Новогодний режим" title="Новогодний режим" aria-pressed="false">❄</button>
+    <button class="icon-btn fav-top" id="favorites-toggle" aria-label="Избранное" title="Избранное" aria-expanded="false">⚑<span id="fav-count">0</span></button>
+  </div>
+</header>
+<nav id="drawer" class="drawer" aria-label="Основное меню" inert>
+  <div class="drawer-head"><strong>WMKRIX <span>APP</span></strong><button class="icon-btn" id="close-menu" aria-label="Закрыть меню">×</button></div>
+  <a href="index.html"><span class="nav-icon">⌂</span> Главная</a>
+  <a href="android.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 13a8 8 0 0 1 3-6L5 4l1-1 2 3a9 9 0 0 1 8 0l2-3 1 1-2 3a8 8 0 0 1 3 6H4Zm4-3a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM4 14h16v5H4z"/></svg> Android APP</a>
+  <a href="windows.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4h9v8H2zm10 0 10-2v10H12zM2 13h9v8l-9-1zm10 0h10v10l-10-2z"/></svg> Windows APP</a>
+  <a href="games.html"><span class="nav-icon">🎮</span> Online Games</a>
+  <hr><p class="eyebrow">Проекты</p>
+  <a href="https://wmkrix.github.io/generator/">Генератор ссылок</a>
+  <a href="https://wmkrix.github.io/generator/password/">Генератор паролей</a>
+  <a href="https://wmkrix.github.io/gamesaccount/">Игровые аккаунты</a>
+</nav>
+<div id="menu-overlay" class="overlay" hidden></div>
+<div class="wrap garland" id="garland" aria-hidden="true" hidden></div>
+<div class="wrap search-area" id="search-area">
+  <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="search" aria-label="Поиск по названию или тегу" placeholder="Поиск по названию или тегу" autocomplete="off" aria-controls="search-results" aria-expanded="false" role="combobox" aria-autocomplete="list"><span class="search-shortcut" aria-hidden="true">/</span></div>
+  <div id="search-results" class="search-results" hidden role="listbox" aria-label="Результаты поиска"></div><p id="search-status" class="sr-only" aria-live="polite"></p>
+</div>
+<main id="main" class="wrap" tabindex="-1">
+<noscript><p class="notice">Для поиска, каталога и избранного необходимо включить JavaScript.</p></noscript>
+  <section class="hero"><p class="eyebrow">КАТАЛОГ ПРИЛОЖЕНИЙ И ИГР</p><h1>wmkrix<span> app</span><i>.</i></h1><p class="hero-lead">Приложения и игры для Android и Windows в одном месте.</p><div class="hero-meta"><span class="status-dot"></span> Каталог пополняется <span class="dot-sep">·</span> <span id="total-apps">38 приложений</span></div></section>
+  <div class="platform-grid"><a class="platform-tile android" href="android.html"><span class="platform-symbol">♟</span><div><strong>Android APP</strong><small>Мобильные приложения</small></div><span>↗</span></a><a class="platform-tile windows" href="windows.html"><span class="platform-symbol">⊞</span><div><strong>Windows APP</strong><small>Программы для ПК</small></div><span>↗</span></a><a class="platform-tile games" href="games.html"><span class="platform-symbol">🎮</span><div><strong>Online Games</strong><small>Играть в браузере</small></div><span>↗</span></a></div>
+  <section class="section"><div class="section-head"><div><p class="eyebrow">ПОПОЛНЕНИЯ КАТАЛОГА</p><h2>Новинки</h2></div><span class="muted">Листайте в сторону →</span></div><div id="latest" class="latest-track" aria-live="polite"><p class="muted">Загрузка…</p></div></section>
+  <section class="section"><div class="section-head"><div><p class="eyebrow">ПОЛЕЗНО ЗНАТЬ</p><h2>Важное</h2></div></div><div class="notice-grid"><article class="notice"><span class="notice-icon">.APKS</span><h3>Установка APKS</h3><p>Используйте Split APKs Installer для корректной установки всех компонентов приложения.</p></article><article class="notice"><span class="notice-icon">.XAPK</span><h3>Установка XAPK</h3><p>Используйте XAPK Installer. Если именно XAPK-файл сохранился с расширением .zip или .bin, переименуйте его в .xapk.</p></article><article class="notice"><span class="notice-icon">.ZIP</span><h3>Скачивание подборки</h3><p>Отметьте нужные программы флажками и откройте избранное. Проверьте свободную память устройства.</p></article><article class="notice"><span class="notice-icon">↻</span><h3>Обновление сайта</h3><p>Проведены технические работы по улучшению каталога. Добавлены новые программы.</p></article></div></section>
+</main>
+<footer class="wrap footer">
+  <div><h2>Связь со мной</h2><div class="footer-links"><a href="https://t.me/WMKrix">Telegram: @WMKrix</a><a href="https://vk.ru/wmkrixs">VK: Сообщество</a></div></div>
+  <div class="footer-links legal"><a href="https://wmkrix.github.io/privacy">Политика конфиденциальности</a><button class="text-link" id="cookie-info">Файлы Cookie</button></div>
+  <p class="signature">Design by <strong>WMKrix</strong></p>
+</footer>
+<dialog id="favorites-dialog" class="dialog" aria-labelledby="favorites-title"><div class="dialog-head"><h2 id="favorites-title">Избранное</h2><button class="icon-btn" id="favorites-close" aria-label="Закрыть избранное">×</button></div><div id="favorites-list" class="favorites-list"></div><div class="download-row"><button class="button primary" id="zip-download">Скачать .ZIP</button><button class="button secondary" id="clear-favorites">Очистить</button></div><progress id="zip-progress" max="100" value="0" hidden></progress><p id="zip-status" class="muted" aria-live="polite"></p></dialog>
+<dialog id="cookie-dialog" class="dialog" aria-labelledby="cookie-title"><div class="dialog-head"><h2 id="cookie-title">Файлы Cookie</h2><button class="icon-btn" id="cookie-close" aria-label="Закрыть">×</button></div><p>Сайт сохраняет тему, размер текста, новогодний режим, избранное и факт закрытия уведомления в localStorage. Внешние сервисы загрузки могут применять собственные cookie.</p><button class="button primary" id="cookie-ok">Понятно</button></dialog>
+<aside id="cookie-banner" class="cookie-banner" hidden aria-label="Уведомление о cookie"><p>Мы сохраняем настройки сайта и избранное на вашем устройстве. <button class="text-link" id="cookie-details">Подробнее</button></p><button class="button primary" id="cookie-accept">Понятно</button></aside>
+</body>
+</html>
