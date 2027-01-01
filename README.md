@@ -1,2 +1,0 @@
-# wmkrix.github.io
-WMKRIX
